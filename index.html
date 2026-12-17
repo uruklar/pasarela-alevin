@@ -338,7 +338,7 @@
     .block-label-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       font-size: 11px;
       color: var(--muted);
       margin-bottom: 6px;
@@ -488,6 +488,7 @@
     .block-pills {
       display: flex;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     .block-pill {
@@ -1126,31 +1127,28 @@
         <div class="blocks-grid">
           <div class="block-box a">
             <div class="block-label-row">
-              <span>BLOQUE A</span>
               <span id="cntBlockA">0 conv.</span>
             </div>
             <div class="block-edit-row">
-              <input id="blockNameA" class="block-input" type="text" maxlength="24" placeholder="Ej. Nivel Alto / A" disabled />
+              <input id="blockNameA" class="block-input" type="text" maxlength="24" placeholder="Nombre del bloque..." disabled />
               <button id="toggleBlockA" type="button" class="btn btn-sm">Editar</button>
             </div>
           </div>
           <div class="block-box b">
             <div class="block-label-row">
-              <span>BLOQUE B</span>
               <span id="cntBlockB">0 conv.</span>
             </div>
             <div class="block-edit-row">
-              <input id="blockNameB" class="block-input" type="text" maxlength="24" placeholder="Ej. Nivel Medio / B" disabled />
+              <input id="blockNameB" class="block-input" type="text" maxlength="24" placeholder="Nombre del bloque..." disabled />
               <button id="toggleBlockB" type="button" class="btn btn-sm">Editar</button>
             </div>
           </div>
           <div class="block-box c">
             <div class="block-label-row">
-              <span>BLOQUE C</span>
               <span id="cntBlockC">0 conv.</span>
             </div>
             <div class="block-edit-row">
-              <input id="blockNameC" class="block-input" type="text" maxlength="24" placeholder="Ej. En desarrollo / C" disabled />
+              <input id="blockNameC" class="block-input" type="text" maxlength="24" placeholder="Nombre del bloque..." disabled />
               <button id="toggleBlockC" type="button" class="btn btn-sm">Editar</button>
             </div>
           </div>
@@ -1159,18 +1157,14 @@
 
       <div class="card">
         <div class="card-title">Convocatoria, números y bloques</div>
-        <div class="card-sub">
-          Asigna <strong>Nombre</strong> y <strong>Número</strong>, marca quién está <strong>CONVOCADO</strong> (9 a 12) y elige su bloque <strong>A</strong>, <strong>B</strong> o <strong>C</strong>.
+        <div id="squadConvHelp" class="card-sub">
+          Asigna <strong>Nombre</strong> y <strong>Número</strong>, marca quién está <strong>CONVOCADO</strong> (9 a 12) y elige su bloque.
         </div>
 
         <form id="addPlayerForm" class="add-player-form">
           <input id="newPlayerName" class="input-name" type="text" maxlength="24" placeholder="Nombre del jugador..." required />
           <input id="newPlayerNum" class="input-num" type="text" inputmode="numeric" maxlength="3" placeholder="Núm." aria-label="Número del jugador" />
-          <select id="newPlayerBlock" class="btn btn-sm" aria-label="Bloque inicial">
-            <option value="A">Bloque A</option>
-            <option value="B" selected>Bloque B</option>
-            <option value="C">Bloque C</option>
-          </select>
+          <select id="newPlayerBlock" class="btn btn-sm" aria-label="Bloque inicial"></select>
           <button type="submit" class="btn btn-primary btn-sm">+ Añadir</button>
         </form>
 
@@ -1317,7 +1311,7 @@
 
       <div class="edit-field">
         <label for="finishNotesInput">Lectura / Claves para la vuelta</label>
-        <textarea id="finishNotesInput" rows="4" maxlength="500" placeholder="Ej. Cómo funcionaron los bloques en P1–P5, presión rival, rebote, ajustes de quintetos para la vuelta..."></textarea>
+        <textarea id="finishNotesInput" rows="4" maxlength="500" placeholder="Ej. Cómo funcionaron los grupos en P1–P5, presión rival, rebote, ajustes de quintetos para la vuelta..."></textarea>
       </div>
 
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
@@ -1359,6 +1353,7 @@
 
   <script>
     const STORAGE_KEY = "pasarela_alevin_cm_profiles_v1";
+    const DEFAULT_BLOCK_NAMES = { A: "Bloque A", B: "Bloque B", C: "Bloque C" };
 
     const DEFAULT_PLAYERS = [
       { id: "p1", num: "4", name: "Jugador 1", conv: true, block: "A" },
@@ -1374,6 +1369,11 @@
       { id: "p11", num: "14", name: "Jugador 11", conv: false, block: "B" },
       { id: "p12", num: "15", name: "Jugador 12", conv: false, block: "C" }
     ];
+
+    function getBlockLabel(team, code) {
+      const custom = team && team.blockNames && String(team.blockNames[code] || "").trim();
+      return custom || DEFAULT_BLOCK_NAMES[code] || ("Bloque " + code);
+    }
 
     function emptyGrid() {
       const g = {};
@@ -1403,7 +1403,7 @@
       return {
         id: "team_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
         name: String(name || "Equipo").slice(0, 28),
-        blockNames: { A: "Bloque A", B: "Bloque B", C: "Bloque C" },
+        blockNames: { ...DEFAULT_BLOCK_NAMES },
         players: clonePlayers(sourcePlayers || DEFAULT_PLAYERS),
         rival: "",
         scoreTeam: "",
@@ -1422,9 +1422,9 @@
         id: t.id || ("team_" + idx + "_" + Math.random().toString(36).slice(2, 5)),
         name: String(t.name || ("Equipo " + (idx + 1))).slice(0, 28),
         blockNames: {
-          A: (t.blockNames && t.blockNames.A) || "Bloque A",
-          B: (t.blockNames && t.blockNames.B) || "Bloque B",
-          C: (t.blockNames && t.blockNames.C) || "Bloque C"
+          A: (t.blockNames && String(t.blockNames.A || "").trim()) || DEFAULT_BLOCK_NAMES.A,
+          B: (t.blockNames && String(t.blockNames.B || "").trim()) || DEFAULT_BLOCK_NAMES.B,
+          C: (t.blockNames && String(t.blockNames.C || "").trim()) || DEFAULT_BLOCK_NAMES.C
         },
         players: Array.isArray(t.players) && t.players.length
           ? t.players.map((p, pIdx) => ({
@@ -1736,6 +1736,19 @@
       renderHistory(team);
     }
 
+    function syncAddPlayerBlockSelect(team) {
+      const sel = document.getElementById("newPlayerBlock");
+      const currentVal = ["A", "B", "C"].includes(sel.value) ? sel.value : "B";
+      sel.innerHTML = "";
+      ["A", "B", "C"].forEach(b => {
+        const opt = document.createElement("option");
+        opt.value = b;
+        opt.textContent = getBlockLabel(team, b);
+        opt.selected = b === currentVal;
+        sel.appendChild(opt);
+      });
+    }
+
     function renderSquad(profile, team, conv, convCount, validConv) {
       const profileSelect = document.getElementById("profileSelect");
       profileSelect.innerHTML = "";
@@ -1776,7 +1789,7 @@
         const btn = document.getElementById("toggleBlock" + b);
         const isEditing = Boolean(editingBlocks[b]);
         if (!isEditing) {
-          inp.value = team.blockNames[b];
+          inp.value = getBlockLabel(team, b);
         }
         inp.disabled = !isEditing;
         btn.textContent = isEditing ? "Guardar" : "Editar";
@@ -1786,6 +1799,8 @@
       document.getElementById("cntBlockA").textContent = `${conv.filter(p => p.block === "A").length} conv.`;
       document.getElementById("cntBlockB").textContent = `${conv.filter(p => p.block === "B").length} conv.`;
       document.getElementById("cntBlockC").textContent = `${conv.filter(p => p.block === "C").length} conv.`;
+
+      syncAddPlayerBlockSelect(team);
 
       const list = document.getElementById("squadList");
       list.innerHTML = "";
@@ -1842,7 +1857,7 @@
           const bBtn = document.createElement("button");
           bBtn.type = "button";
           bBtn.className = "block-pill" + (p.block === b ? " active-" + b : "");
-          bBtn.textContent = team.blockNames[b] || ("Bloque " + b);
+          bBtn.textContent = getBlockLabel(team, b);
           bBtn.addEventListener("click", () => {
             p.block = b;
             saveStore();
@@ -1969,7 +1984,7 @@
         tdName.className = "col-player";
         tdName.innerHTML = `
           <div class="p-name">
-            <span class="blk-dot ${p.block}" title="${escapeHtml(team.blockNames[p.block])}"></span>
+            <span class="blk-dot ${p.block}" title="${escapeHtml(getBlockLabel(team, p.block))}"></span>
             <span>${escapeHtml(p.name)}</span>
             ${numClean ? `<span class="p-num">${escapeHtml(numClean)}</span>` : ""}
           </div>
@@ -2404,7 +2419,7 @@
       pendingSub = null;
       saveStore();
       renderAll();
-      showToast("Rotación P1–P5 generada y equilibrada por bloques");
+      showToast("Rotación P1–P5 generada y equilibrada por grupos");
     }
 
     function renderLineups(team, conv, convCount, validConv) {
@@ -2414,12 +2429,16 @@
         ? ` · Puntos: ${team.scoreTeam || 0} - ${team.scoreRival || 0}`
         : "";
 
+      const bA = getBlockLabel(team, "A");
+      const bB = getBlockLabel(team, "B");
+      const bC = getBlockLabel(team, "C");
+
       if (!validConv) {
         banner.className = "banner bad";
         banner.textContent = `${team.name}${rivalTxt}: revisa la convocatoria (${convCount}/12) en la pestaña Plantilla.`;
       } else {
         banner.className = "banner";
-        banner.textContent = `${team.name}${rivalTxt}${scoreTxt} · Bloques: A = ${team.blockNames.A} · B = ${team.blockNames.B} · C = ${team.blockNames.C}.`;
+        banner.textContent = `${team.name}${rivalTxt}${scoreTxt} · Grupos: ${bA} · ${bB} · ${bC}.`;
       }
 
       const container = document.getElementById("lineupsContainer");
@@ -2440,9 +2459,9 @@
         top.innerHTML = `
           <div class="q-title">Periodo ${q + 1} ${q === 5 ? "(Libre)" : "(Pasarela)"} · ${playersInQ.length}/5</div>
           <div class="q-mix">
-            <span class="mix-tag">${escapeHtml(team.blockNames.A)}: ${mix.A}</span>
-            <span class="mix-tag">${escapeHtml(team.blockNames.B)}: ${mix.B}</span>
-            <span class="mix-tag">${escapeHtml(team.blockNames.C)}: ${mix.C}</span>
+            <span class="mix-tag">${escapeHtml(bA)}: ${mix.A}</span>
+            <span class="mix-tag">${escapeHtml(bB)}: ${mix.B}</span>
+            <span class="mix-tag">${escapeHtml(bC)}: ${mix.C}</span>
           </div>
         `;
 
@@ -2521,7 +2540,11 @@
         scoreTeam: sTeam === "" ? 0 : Math.max(0, parseInt(sTeam, 10) || 0),
         scoreRival: sRival === "" ? 0 : Math.max(0, parseInt(sRival, 10) || 0),
         notes,
-        blockNames: { ...team.blockNames },
+        blockNames: {
+          A: getBlockLabel(team, "A"),
+          B: getBlockLabel(team, "B"),
+          C: getBlockLabel(team, "C")
+        },
         playersSnapshot: snapshotPlayers,
         grid: cloneGrid(team.grid),
         injuries: team.injuries.map(x => ({ ...x }))
@@ -2605,6 +2628,7 @@
         }
 
         const snapMap = new Map((m.playersSnapshot || []).map(p => [p.id, p]));
+        const hBlocks = m.blockNames || team.blockNames || DEFAULT_BLOCK_NAMES;
 
         const card = document.createElement("div");
         card.className = "h-card";
@@ -2645,8 +2669,11 @@
 
           const box = document.createElement("div");
           box.className = "h-p-box";
+          const nA = (hBlocks.A || DEFAULT_BLOCK_NAMES.A).slice(0, 6);
+          const nB = (hBlocks.B || DEFAULT_BLOCK_NAMES.B).slice(0, 6);
+          const nC = (hBlocks.C || DEFAULT_BLOCK_NAMES.C).slice(0, 6);
           box.innerHTML = `
-            <strong>P${q + 1} (${mix.A}A·${mix.B}B·${mix.C}C)</strong>
+            <strong>P${q + 1} (${mix.A} ${escapeHtml(nA)}·${mix.B} ${escapeHtml(nB)}·${mix.C} ${escapeHtml(nC)})</strong>
             <span>${names.length ? escapeHtml(names.join(", ")) : "—"}</span>
           `;
           periodsGrid.appendChild(box);
@@ -2817,7 +2844,11 @@
       const profile = getActiveProfile();
       const team = getActiveTeam();
       const copy = createTeam(`${team.name} (copia)`, team.players);
-      copy.blockNames = { ...team.blockNames };
+      copy.blockNames = {
+        A: getBlockLabel(team, "A"),
+        B: getBlockLabel(team, "B"),
+        C: getBlockLabel(team, "C")
+      };
       profile.teams.push(copy);
       profile.activeTeamId = copy.id;
       editingBlocks = { A: false, B: false, C: false };
@@ -2851,11 +2882,11 @@
       const saveBlock = () => {
         const team = getActiveTeam();
         const cleaned = inp.value.trim().slice(0, 24);
-        team.blockNames[b] = cleaned || ("Bloque " + b);
+        team.blockNames[b] = cleaned || DEFAULT_BLOCK_NAMES[b];
         editingBlocks[b] = false;
         saveStore();
         renderAll();
-        showToast(`Guardado ${team.blockNames[b]}`);
+        showToast(`Guardado ${getBlockLabel(team, b)}`);
       };
 
       btn.addEventListener("click", () => {
@@ -2877,7 +2908,7 @@
           saveBlock();
         } else if (e.key === "Escape") {
           const team = getActiveTeam();
-          inp.value = team.blockNames[b];
+          inp.value = getBlockLabel(team, b);
           editingBlocks[b] = false;
           renderAll();
         }
@@ -2917,7 +2948,7 @@
         num,
         name,
         conv: convCount < 12,
-        block: blkSel.value
+        block: ["A", "B", "C"].includes(blkSel.value) ? blkSel.value : "B"
       });
       nameInp.value = "";
       numInp.value = "";
