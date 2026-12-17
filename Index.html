@@ -1,0 +1,2778 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#090d16" />
+  <title>Pasarela Alevín CM</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-2: #182234;
+      --surface-3: #1f2b42;
+      --border: #2a3954;
+      --border-strong: #3b5075;
+      --text: #f3f6fb;
+      --muted: #9fb0c8;
+      --subtle: #6b7d99;
+      --accent: #38bdf8;
+      --accent-bg: rgba(56, 189, 248, 0.14);
+      --ok: #22c55e;
+      --ok-bg: rgba(34, 197, 94, 0.16);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.16);
+      --bad: #ef4444;
+      --bad-bg: rgba(239, 68, 68, 0.18);
+      --p6-bg: rgba(168, 85, 247, 0.13);
+      --p6-border: rgba(192, 132, 252, 0.35);
+      --blk-a: #38bdf8;
+      --blk-b: #f59e0b;
+      --blk-c: #a855f7;
+      --nav-h: 68px;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.35;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-bottom: calc(var(--nav-h) + 20px);
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(9, 13, 22, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .conv-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      white-space: nowrap;
+    }
+
+    .conv-pill.ok {
+      color: #86efac;
+      background: var(--ok-bg);
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+
+    .conv-pill.bad {
+      color: #fca5a5;
+      background: var(--bad-bg);
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+
+    .main {
+      padding: 12px 12px 0;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin: 0 0 4px;
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .banner {
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 12.5px;
+    }
+
+    .banner.ok {
+      background: var(--ok-bg);
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #dcfce7;
+    }
+
+    .banner.warn {
+      background: var(--warn-bg);
+      border-color: rgba(245, 158, 11, 0.5);
+      color: #fef3c7;
+    }
+
+    .banner.bad {
+      background: var(--bad-bg);
+      border-color: rgba(239, 68, 68, 0.55);
+      color: #fee2e2;
+    }
+
+    .banner.sub-mode {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.65);
+      color: #e0f2fe;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 42px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #fff;
+    }
+
+    .btn-success {
+      background: #15803d;
+      border-color: #22c55e;
+      color: #fff;
+    }
+
+    .btn-warn {
+      background: #b45309;
+      border-color: #f59e0b;
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: #991b1b;
+      border-color: #ef4444;
+      color: #fff;
+    }
+
+    .btn-sm {
+      min-height: 34px;
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+
+    .actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    /* Marcador y rival en Matriz */
+    .match-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .match-meta-grid {
+        grid-template-columns: 1.6fr 1fr 1fr;
+      }
+    }
+
+    .field-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 9px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field-input {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .score-input {
+      text-align: center;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    /* Gestor de perfiles y equipos */
+    .switcher-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .entity-select {
+      flex: 1;
+      min-height: 40px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .actions-wrap-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Bloques editables */
+    .blocks-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .blocks-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .block-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 10px;
+    }
+
+    .block-box.a { border-left: 4px solid var(--blk-a); }
+    .block-box.b { border-left: 4px solid var(--blk-b); }
+    .block-box.c { border-left: 4px solid var(--blk-c); }
+
+    .block-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .block-input {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Plantilla */
+    .add-player-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .input-num {
+      width: 66px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 9px 8px;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .input-name {
+      flex: 1 1 150px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 14px;
+      min-width: 0;
+    }
+
+    .player-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .player-card.not-conv {
+      opacity: 0.62;
+    }
+
+    .player-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .player-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .dorsal-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: 7px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .player-name {
+      font-weight: 800;
+      font-size: 14px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .conv-toggle {
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .conv-toggle.on {
+      background: var(--ok-bg);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.5);
+    }
+
+    .conv-toggle.off {
+      background: var(--surface-3);
+      color: var(--muted);
+    }
+
+    .player-card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .block-pills {
+      display: flex;
+      gap: 6px;
+    }
+
+    .block-pill {
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .block-pill.active-A {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--blk-a);
+      color: #bae6fd;
+    }
+
+    .block-pill.active-B {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: var(--blk-b);
+      color: #fde68a;
+    }
+
+    .block-pill.active-C {
+      background: rgba(168, 85, 247, 0.22);
+      border-color: var(--blk-c);
+      color: #e9d5ff;
+    }
+
+    /* Modales */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      z-index: 65;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface-3);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.72);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .edit-field {
+      margin-bottom: 10px;
+    }
+    .edit-field label {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .edit-field input,
+    .edit-field textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    /* Matriz */
+    .matrix-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    table.matrix {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 670px;
+    }
+
+    table.matrix th,
+    table.matrix td {
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid rgba(42, 57, 84, 0.55);
+      text-align: center;
+      padding: 6px 4px;
+    }
+
+    table.matrix th:last-child,
+    table.matrix td:last-child {
+      border-right: none;
+    }
+
+    table.matrix thead th {
+      background: var(--surface-2);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    table.matrix th.col-player,
+    table.matrix td.col-player {
+      position: sticky;
+      left: 0;
+      z-index: 12;
+      text-align: left;
+      padding-left: 7px;
+      padding-right: 7px;
+      min-width: 144px;
+      max-width: 162px;
+      background: var(--surface);
+    }
+
+    table.matrix thead th.col-player {
+      z-index: 15;
+      background: var(--surface-2);
+    }
+
+    table.matrix th.p6-col,
+    table.matrix td.p6-col {
+      background: var(--p6-bg);
+    }
+
+    .p-name {
+      font-weight: 800;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .p-num {
+      color: var(--accent);
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .blk-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .blk-dot.A { background: var(--blk-a); }
+    .blk-dot.B { background: var(--blk-b); }
+    .blk-dot.C { background: var(--blk-c); }
+
+    .p-status {
+      font-size: 10.5px;
+      font-weight: 700;
+      margin-top: 2px;
+      line-height: 1.2;
+    }
+
+    .st-ok { color: #86efac; }
+    .st-lock { color: #93c5fd; }
+    .st-need { color: #fcd34d; }
+    .st-bad { color: #fca5a5; }
+
+    .slot-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      position: relative;
+    }
+
+    .slot-btn.is-in {
+      background: rgba(34, 197, 94, 0.22);
+      border-color: #22c55e;
+      color: #dcfce7;
+    }
+
+    .slot-btn.is-in.p6 {
+      background: rgba(168, 85, 247, 0.26);
+      border-color: #c084fc;
+      color: #f3e8ff;
+    }
+
+    .slot-btn.is-inj {
+      background: #ffffff;
+      border: 2px solid #dc2626;
+      padding: 0;
+    }
+
+    .inj-cross {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    .slot-btn.eligible-sub {
+      background: rgba(250, 204, 21, 0.28);
+      border: 2px solid #facc15;
+      color: #fef08a;
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.22);
+      animation: pulseSub 1.1s infinite alternate;
+    }
+
+    @keyframes pulseSub {
+      from { transform: scale(1); }
+      to { transform: scale(1.06); }
+    }
+
+    .slot-btn.ineligible-sub {
+      opacity: 0.35;
+    }
+
+    .cnt-pill {
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    .period-sum {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 5px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+    .period-sum.eq5 {
+      background: var(--ok-bg);
+      color: #86efac;
+    }
+    .period-sum.neq5 {
+      background: var(--bad-bg);
+      color: #fca5a5;
+    }
+
+    /* Popover lesión */
+    .popover-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 60;
+      display: none;
+    }
+    .popover-backdrop.open {
+      display: block;
+    }
+
+    .injury-popover {
+      position: fixed;
+      z-index: 70;
+      width: 268px;
+      max-width: calc(100vw - 24px);
+      background: var(--surface-3);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
+      display: none;
+    }
+    .injury-popover.open {
+      display: block;
+    }
+
+    .pop-head {
+      font-weight: 800;
+      font-size: 13.5px;
+      margin-bottom: 8px;
+      padding-right: 22px;
+    }
+
+    .pop-close {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .pop-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text);
+      margin: 8px 0 10px;
+      cursor: pointer;
+    }
+
+    .white-cross-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1.5px solid #dc2626;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Quintetos */
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .q-card.p6 {
+      border-color: var(--p6-border);
+      background: linear-gradient(180deg, rgba(168, 85, 247, 0.08), var(--surface));
+    }
+
+    .q-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-title {
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .q-mix {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .mix-tag {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .q-players {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .q-chip {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .q-chip-num {
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .q-notes {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: #fca5a5;
+    }
+
+    /* Histórico */
+    .h-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .h-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .h-rival {
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .h-date {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .res-badge {
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 900;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+    }
+    .res-badge.win {
+      background: var(--ok-bg);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.5);
+    }
+    .res-badge.loss {
+      background: var(--bad-bg);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+    .res-badge.draw {
+      background: var(--warn-bg);
+      color: #fde68a;
+      border-color: rgba(245, 158, 11, 0.5);
+    }
+
+    .h-reading {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      color: var(--text);
+      margin-bottom: 8px;
+      white-space: pre-line;
+    }
+
+    .h-periods-mini {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    @media (min-width: 600px) {
+      .h-periods-mini {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    .h-p-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px;
+      font-size: 11px;
+    }
+    .h-p-box strong {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .h-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Barra inferior */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: var(--nav-h);
+      background: rgba(11, 17, 30, 0.97);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 40;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+      background: var(--accent-bg);
+    }
+
+    .nav-ico {
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(var(--nav-h) + 12px);
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid var(--accent);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 80;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div style="min-width:0;">
+      <div id="headerTeamTitle" class="brand-title">Pasarela Alevín CM</div>
+      <div id="headerProfileSub" class="brand-sub">Perfil · 9–12 conv. · P1–P5 mín. 2J / 2D</div>
+    </div>
+    <div id="convPill" class="conv-pill">0/12 Conv.</div>
+  </header>
+
+  <main class="main">
+    <!-- PESTAÑA 1: PERFIL, PLANTILLA, EQUIPOS Y BLOQUES -->
+    <section id="view-squad" class="view active">
+      <div id="squadBanner" class="banner"></div>
+
+      <div class="card">
+        <div class="card-title">Perfil de entrenador</div>
+        <div class="card-sub">
+          Cada perfil mantiene aislados sus propios equipos, plantillas, partidos en curso e históricos.
+        </div>
+        <div class="switcher-row">
+          <select id="profileSelect" class="entity-select" aria-label="Seleccionar perfil"></select>
+          <button id="newProfileBtn" type="button" class="btn btn-primary btn-sm">+ Perfil</button>
+        </div>
+        <div class="actions-wrap-row">
+          <button id="renameProfileBtn" type="button" class="btn btn-sm">Renombrar perfil</button>
+          <button id="deleteProfileBtn" type="button" class="btn btn-sm btn-danger">Borrar perfil</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Equipos del perfil</div>
+        <div class="card-sub">
+          Cambia entre equipos dentro de tu perfil sin perder plantilla, números, bloques, partido ni histórico.
+        </div>
+        <div class="switcher-row">
+          <select id="teamSelect" class="entity-select" aria-label="Seleccionar equipo"></select>
+          <button id="newTeamBtn" type="button" class="btn btn-primary btn-sm">+ Nuevo</button>
+        </div>
+        <div class="actions-wrap-row">
+          <button id="renameTeamBtn" type="button" class="btn btn-sm">Renombrar</button>
+          <button id="duplicateTeamBtn" type="button" class="btn btn-sm">Duplicar</button>
+          <button id="deleteTeamBtn" type="button" class="btn btn-sm btn-danger">Eliminar equipo</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">3 Bloques de nivel (título editable)</div>
+        <div class="card-sub">
+          Agrupa los jugadores en 3 bloques (sin límite fijo por bloque) para equilibrar mejor cada cuarto al generar la rotación sugerida.
+        </div>
+        <div class="blocks-grid">
+          <div class="block-box a">
+            <div class="block-label-row">
+              <span>BLOQUE A</span>
+              <span id="cntBlockA">0 conv.</span>
+            </div>
+            <input id="blockNameA" class="block-input" type="text" maxlength="24" placeholder="Ej. Nivel Alto / A" />
+          </div>
+          <div class="block-box b">
+            <div class="block-label-row">
+              <span>BLOQUE B</span>
+              <span id="cntBlockB">0 conv.</span>
+            </div>
+            <input id="blockNameB" class="block-input" type="text" maxlength="24" placeholder="Ej. Nivel Medio / B" />
+          </div>
+          <div class="block-box c">
+            <div class="block-label-row">
+              <span>BLOQUE C</span>
+              <span id="cntBlockC">0 conv.</span>
+            </div>
+            <input id="blockNameC" class="block-input" type="text" maxlength="24" placeholder="Ej. En desarrollo / C" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Convocatoria, números y bloques</div>
+        <div class="card-sub">
+          Asigna <strong>Nombre</strong> y <strong>Número</strong>, marca quién está <strong>CONVOCADO</strong> (9 a 12) y elige su bloque <strong>A</strong>, <strong>B</strong> o <strong>C</strong>.
+        </div>
+
+        <form id="addPlayerForm" class="add-player-form">
+          <input id="newPlayerName" class="input-name" type="text" maxlength="24" placeholder="Nombre del jugador..." required />
+          <input id="newPlayerNum" class="input-num" type="text" inputmode="numeric" maxlength="3" placeholder="Núm." aria-label="Número del jugador" />
+          <select id="newPlayerBlock" class="btn btn-sm" aria-label="Bloque inicial">
+            <option value="A">Bloque A</option>
+            <option value="B" selected>Bloque B</option>
+            <option value="C">Bloque C</option>
+          </select>
+          <button type="submit" class="btn btn-primary btn-sm">+ Añadir</button>
+        </form>
+
+        <div id="squadList"></div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 2: MATRIZ, MARCADOR Y FINAL DE PARTIDO -->
+    <section id="view-matrix" class="view">
+      <div id="matrixBanner" class="banner"></div>
+      <div id="subModeBanner" class="banner sub-mode" style="display:none;">
+        <span id="subModeText"></span>
+        <button id="cancelSubBtn" type="button" class="btn btn-sm btn-warn">Cancelar</button>
+      </div>
+
+      <div class="card" style="padding:10px; margin-bottom:10px;">
+        <div class="match-meta-grid">
+          <div class="field-box">
+            <label class="field-label" for="rivalInput">RIVAL</label>
+            <input id="rivalInput" class="field-input" type="text" maxlength="32" placeholder="Nombre del rival..." />
+          </div>
+          <div class="field-box">
+            <label class="field-label" for="scoreTeamInput">PUNTOS EQUIPO</label>
+            <input id="scoreTeamInput" class="field-input score-input" type="number" inputmode="numeric" min="0" max="250" placeholder="0" />
+          </div>
+          <div class="field-box">
+            <label class="field-label" for="scoreRivalInput">PUNTOS RIVAL</label>
+            <input id="scoreRivalInput" class="field-input score-input" type="number" inputmode="numeric" min="0" max="250" placeholder="0" />
+          </div>
+        </div>
+
+        <div class="actions-row" style="margin-bottom:0;">
+          <button id="suggestBtn" type="button" class="btn btn-primary">Rotación sugerida</button>
+          <button id="finishMatchBtn" type="button" class="btn btn-success">Finalizar y guardar</button>
+        </div>
+      </div>
+
+      <div style="margin-bottom:10px; display:flex; justify-content:flex-end;">
+        <button id="clearMatchBtn" type="button" class="btn btn-danger btn-sm">Limpiar partido sin guardar</button>
+      </div>
+
+      <div class="card" style="padding: 10px;">
+        <div class="card-title">Matriz de cuartos (P1–P6)</div>
+        <div class="card-sub">
+          Toca para alternar <strong>J / ·</strong> · <strong>Mantén pulsado (~0,5 s)</strong> en P1–P5 para marcar <strong>lesión</strong> e iluminar sustitutos con menos cuartos jugados.
+        </div>
+
+        <div class="matrix-wrap">
+          <table class="matrix">
+            <thead>
+              <tr>
+                <th class="col-player">Jugador · Núm.</th>
+                <th>P1</th>
+                <th>P2</th>
+                <th>P3</th>
+                <th>P4</th>
+                <th>P5</th>
+                <th class="p6-col">P6<br><span style="font-weight:600;font-size:9.5px;">Libre</span></th>
+                <th>J<br><span style="font-weight:600;font-size:9.5px;">P1-5</span></th>
+                <th>Desc<br><span style="font-weight:600;font-size:9.5px;">P1-5</span></th>
+                <th>Tot</th>
+              </tr>
+            </thead>
+            <tbody id="matrixBody"></tbody>
+            <tfoot id="matrixFoot"></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <div id="injuryLogCard" class="card" style="display:none;">
+        <div class="card-title">Lesiones y sustituciones registradas</div>
+        <div id="injuryLogList"></div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 3: QUINTETOS -->
+    <section id="view-lineups" class="view">
+      <div id="lineupsBanner" class="banner"></div>
+      <div id="lineupsContainer"></div>
+    </section>
+
+    <!-- PESTAÑA 4: HISTÓRICO DE PARTIDOS -->
+    <section id="view-history" class="view">
+      <div id="historyBanner" class="banner"></div>
+      <div id="historyContainer"></div>
+    </section>
+  </main>
+
+  <!-- Modal editar nombre y número -->
+  <div id="editBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="card-title" style="margin-bottom:10px;">Editar jugador</div>
+      <div class="edit-field">
+        <label for="editNameInput">Nombre</label>
+        <input id="editNameInput" type="text" maxlength="24" placeholder="Nombre del jugador" />
+      </div>
+      <div class="edit-field">
+        <label for="editNumInput">Número</label>
+        <input id="editNumInput" type="text" inputmode="numeric" maxlength="3" placeholder="Ej. 7" />
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+        <button id="editCancelBtn" type="button" class="btn btn-sm">Cancelar</button>
+        <button id="editSaveBtn" type="button" class="btn btn-primary btn-sm">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal finalizar y guardar partido con lectura para la vuelta -->
+  <div id="finishBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="card-title" style="margin-bottom:4px;">Finalizar y guardar partido</div>
+      <div id="finishSummaryLine" class="card-sub">Rival · Marcador</div>
+
+      <div class="edit-field">
+        <label for="finishRivalInput">Rival</label>
+        <input id="finishRivalInput" type="text" maxlength="32" placeholder="Nombre del rival" />
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div class="edit-field">
+          <label for="finishScoreTeam">Puntos propio</label>
+          <input id="finishScoreTeam" type="number" inputmode="numeric" min="0" max="250" />
+        </div>
+        <div class="edit-field">
+          <label for="finishScoreRival">Puntos rival</label>
+          <input id="finishScoreRival" type="number" inputmode="numeric" min="0" max="250" />
+        </div>
+      </div>
+
+      <div class="edit-field">
+        <label for="finishNotesInput">Lectura / Claves para la vuelta</label>
+        <textarea id="finishNotesInput" rows="4" maxlength="500" placeholder="Ej. Cómo funcionaron los bloques en P1–P5, presión rival, rebote, ajustes de quintetos para la vuelta..."></textarea>
+      </div>
+
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+        <button id="finishCancelBtn" type="button" class="btn btn-sm">Cancelar</button>
+        <button id="finishConfirmBtn" type="button" class="btn btn-success btn-sm">Guardar en histórico</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Desplegable de lesión -->
+  <div id="popoverBackdrop" class="popover-backdrop"></div>
+  <div id="injuryPopover" class="injury-popover" role="dialog" aria-modal="true">
+    <button id="popCloseBtn" type="button" class="pop-close" aria-label="Cerrar">✕</button>
+    <div id="popTitle" class="pop-head">Jugador · P1</div>
+    <div id="popActions"></div>
+  </div>
+
+  <!-- Navegación inferior -->
+  <nav class="bottom-nav">
+    <button id="nav-squad" type="button" class="nav-btn active" data-tab="squad">
+      <span class="nav-ico">👥</span>
+      <span>Plantilla</span>
+    </button>
+    <button id="nav-matrix" type="button" class="nav-btn" data-tab="matrix">
+      <span class="nav-ico">📋</span>
+      <span>Matriz</span>
+    </button>
+    <button id="nav-lineups" type="button" class="nav-btn" data-tab="lineups">
+      <span class="nav-ico">🏀</span>
+      <span>Quintetos</span>
+    </button>
+    <button id="nav-history" type="button" class="nav-btn" data-tab="history">
+      <span class="nav-ico">📚</span>
+      <span>Histórico</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "pasarela_alevin_cm_profiles_v1";
+
+    const DEFAULT_PLAYERS = [
+      { id: "p1", num: "4", name: "Jugador 1", conv: true, block: "A" },
+      { id: "p2", num: "5", name: "Jugador 2", conv: true, block: "A" },
+      { id: "p3", num: "6", name: "Jugador 3", conv: true, block: "A" },
+      { id: "p4", num: "7", name: "Jugador 4", conv: true, block: "B" },
+      { id: "p5", num: "8", name: "Jugador 5", conv: true, block: "B" },
+      { id: "p6", num: "9", name: "Jugador 6", conv: true, block: "B" },
+      { id: "p7", num: "10", name: "Jugador 7", conv: true, block: "B" },
+      { id: "p8", num: "11", name: "Jugador 8", conv: true, block: "C" },
+      { id: "p9", num: "12", name: "Jugador 9", conv: true, block: "C" },
+      { id: "p10", num: "13", name: "Jugador 10", conv: true, block: "C" },
+      { id: "p11", num: "14", name: "Jugador 11", conv: false, block: "B" },
+      { id: "p12", num: "15", name: "Jugador 12", conv: false, block: "C" }
+    ];
+
+    function emptyGrid() {
+      const g = {};
+      for (let p = 0; p < 6; p++) g[p] = [];
+      return g;
+    }
+
+    function cloneGrid(g) {
+      const clean = emptyGrid();
+      for (let p = 0; p < 6; p++) {
+        clean[p] = Array.isArray(g && g[p]) ? [...new Set(g[p].map(String))] : [];
+      }
+      return clean;
+    }
+
+    function clonePlayers(list) {
+      return (list || []).map((p, idx) => ({
+        id: "p_" + idx + "_" + Math.random().toString(36).slice(2, 7),
+        num: p.num !== undefined && p.num !== null ? String(p.num).replace(/^#/, "").slice(0, 3) : String(idx + 1),
+        name: String(p.name || ("Jugador " + (idx + 1))).slice(0, 24),
+        conv: Boolean(p.conv),
+        block: ["A", "B", "C"].includes(p.block) ? p.block : "B"
+      }));
+    }
+
+    function createTeam(name = "Equipo 1", sourcePlayers = null) {
+      return {
+        id: "team_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        name: String(name || "Equipo").slice(0, 28),
+        blockNames: { A: "Bloque A", B: "Bloque B", C: "Bloque C" },
+        players: clonePlayers(sourcePlayers || DEFAULT_PLAYERS),
+        rival: "",
+        scoreTeam: "",
+        scoreRival: "",
+        grid: emptyGrid(),
+        injuries: [],
+        history: []
+      };
+    }
+
+    function normalizeTeams(rawTeams) {
+      if (!Array.isArray(rawTeams) || !rawTeams.length) {
+        return [createTeam("Alevín A")];
+      }
+      return rawTeams.map((t, idx) => ({
+        id: t.id || ("team_" + idx + "_" + Math.random().toString(36).slice(2, 5)),
+        name: String(t.name || ("Equipo " + (idx + 1))).slice(0, 28),
+        blockNames: {
+          A: (t.blockNames && t.blockNames.A) || "Bloque A",
+          B: (t.blockNames && t.blockNames.B) || "Bloque B",
+          C: (t.blockNames && t.blockNames.C) || "Bloque C"
+        },
+        players: Array.isArray(t.players) && t.players.length
+          ? t.players.map((p, pIdx) => ({
+              id: p.id || ("p_" + pIdx + "_" + Math.random().toString(36).slice(2, 6)),
+              num: p.num !== undefined && p.num !== null ? String(p.num).replace(/^#/, "").slice(0, 3) : String(pIdx + 1),
+              name: String(p.name || ("Jugador " + (pIdx + 1))).slice(0, 24),
+              conv: Boolean(p.conv),
+              block: ["A", "B", "C"].includes(p.block) ? p.block : "B"
+            }))
+          : clonePlayers(DEFAULT_PLAYERS),
+        rival: t.rival !== undefined ? String(t.rival) : "",
+        scoreTeam: t.scoreTeam !== undefined ? String(t.scoreTeam) : "",
+        scoreRival: t.scoreRival !== undefined ? String(t.scoreRival) : "",
+        grid: cloneGrid(t.grid),
+        injuries: Array.isArray(t.injuries) ? t.injuries : [],
+        history: Array.isArray(t.history) ? t.history : []
+      }));
+    }
+
+    function createProfile(name = "Entrenador 1", sourceTeams = null, preferredActiveTeamId = null) {
+      const teams = normalizeTeams(sourceTeams);
+      const activeTeamId = teams.some(t => t.id === preferredActiveTeamId) ? preferredActiveTeamId : teams[0].id;
+      return {
+        id: "prof_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        name: String(name || "Entrenador").slice(0, 28),
+        activeTeamId,
+        teams
+      };
+    }
+
+    function createDefaultStore() {
+      const p1 = createProfile("Entrenador 1");
+      return {
+        tab: "squad",
+        activeProfileId: p1.id,
+        profiles: [p1]
+      };
+    }
+
+    let store = loadStore();
+    let pendingSub = null;
+    let editingPlayerId = null;
+    let longPressTimer = null;
+    let longPressTriggered = false;
+
+    function getActiveProfile() {
+      if (!Array.isArray(store.profiles) || !store.profiles.length) {
+        store = createDefaultStore();
+      }
+      const found = store.profiles.find(p => p.id === store.activeProfileId);
+      if (found) return found;
+      store.activeProfileId = store.profiles[0].id;
+      return store.profiles[0];
+    }
+
+    function getActiveTeam() {
+      const profile = getActiveProfile();
+      if (!Array.isArray(profile.teams) || !profile.teams.length) {
+        profile.teams = [createTeam("Alevín A")];
+      }
+      const found = profile.teams.find(t => t.id === profile.activeTeamId);
+      if (found) return found;
+      profile.activeTeamId = profile.teams[0].id;
+      return profile.teams[0];
+    }
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const profiles = Array.isArray(parsed.profiles) && parsed.profiles.length
+            ? parsed.profiles.map((pr, idx) => createProfile(
+                pr.name || ("Entrenador " + (idx + 1)),
+                pr.teams,
+                pr.activeTeamId
+              ))
+            : [createProfile("Entrenador 1")];
+          const activeProfileId = profiles.some(p => p.id === parsed.activeProfileId)
+            ? parsed.activeProfileId
+            : profiles[0].id;
+          return {
+            tab: ["squad", "matrix", "lineups", "history"].includes(parsed.tab) ? parsed.tab : "squad",
+            activeProfileId,
+            profiles
+          };
+        }
+
+        const legacyRaw = localStorage.getItem("pasarela_alevin_cm_v5") || localStorage.getItem("pasarela_alevin_cm_v4");
+        if (legacyRaw) {
+          const legacy = JSON.parse(legacyRaw);
+          const migratedProfile = createProfile(
+            "Entrenador 1",
+            legacy.teams,
+            legacy.activeTeamId
+          );
+          return {
+            tab: ["squad", "matrix", "lineups", "history"].includes(legacy.tab) ? legacy.tab : "squad",
+            activeProfileId: migratedProfile.id,
+            profiles: [migratedProfile]
+          };
+        }
+
+        return createDefaultStore();
+      } catch (e) {
+        return createDefaultStore();
+      }
+    }
+
+    function saveStore() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function formatPlayerLabel(p) {
+      const n = p.num ? String(p.num).replace(/^#/, "") : "";
+      return n ? `${p.name} ${n}` : p.name;
+    }
+
+    function crossSvgHtml(size = 24) {
+      return `<svg class="inj-cross" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9.5 4h5v5.5H20v5h-5.5V20h-5v-5.5H4v-5h5.5V4z" fill="#dc2626"/>
+      </svg>`;
+    }
+
+    function getConvPlayers() {
+      const team = getActiveTeam();
+      return team.players.filter(p => p.conv);
+    }
+
+    function getPlayerById(id) {
+      const team = getActiveTeam();
+      return team.players.find(p => p.id === id) || null;
+    }
+
+    function getInjuryAt(playerId, period) {
+      const team = getActiveTeam();
+      return team.injuries.find(x => x.injuredId === playerId && x.period === period) || null;
+    }
+
+    function isPlayerOutFrom(playerId, period) {
+      const team = getActiveTeam();
+      return team.injuries.some(x => x.injuredId === playerId && x.outRestOfMatch && period > x.period);
+    }
+
+    function quartersPlayedUpTo(playerId, upToPeriodInclusive) {
+      const team = getActiveTeam();
+      let c = 0;
+      for (let p = 0; p <= upToPeriodInclusive; p++) {
+        if ((team.grid[p] || []).includes(playerId)) c++;
+      }
+      return c;
+    }
+
+    function getEligibleSubstitutes(period, injuredId) {
+      const team = getActiveTeam();
+      const conv = getConvPlayers();
+      const inPeriod = new Set(team.grid[period] || []);
+      const candidates = conv.filter(p => {
+        if (p.id === injuredId) return false;
+        if (inPeriod.has(p.id)) return false;
+        if (isPlayerOutFrom(p.id, period)) return false;
+        return true;
+      });
+      if (!candidates.length) return [];
+
+      let minPlayed = Infinity;
+      const counts = new Map();
+      for (const c of candidates) {
+        const played = quartersPlayedUpTo(c.id, period);
+        counts.set(c.id, played);
+        if (played < minPlayed) minPlayed = played;
+      }
+
+      return candidates
+        .filter(c => counts.get(c.id) === minPlayed)
+        .map(c => c.id);
+    }
+
+    function evaluatePlayer(p) {
+      const team = getActiveTeam();
+      let played15 = 0;
+      let played6 = 0;
+      for (let i = 0; i < 5; i++) {
+        if ((team.grid[i] || []).includes(p.id)) played15++;
+      }
+      if ((team.grid[5] || []).includes(p.id)) played6 = 1;
+
+      const rest15 = 5 - played15;
+      const total = played15 + played6;
+
+      let statusText = "";
+      let statusClass = "st-ok";
+
+      if (played15 > 3) {
+        statusText = `Excede P1-5 (${played15}J)`;
+        statusClass = "st-bad";
+      } else if (rest15 < 2) {
+        statusText = `Poca pausa (${rest15}D)`;
+        statusClass = "st-bad";
+      } else if (played15 === 3) {
+        statusText = "No juega más hasta P6";
+        statusClass = "st-lock";
+      } else {
+        const need = Math.max(0, 2 - played15);
+        if (need > 0) {
+          statusText = `Falta ${need} en P1-5`;
+          statusClass = "st-need";
+        } else {
+          statusText = "Pasarela OK (+1 en P1-5)";
+          statusClass = "st-ok";
+        }
+      }
+
+      return { played15, rest15, played6, total, statusText, statusClass };
+    }
+
+    function setTab(tab) {
+      store.tab = tab;
+      closePopover();
+      saveStore();
+      renderAll();
+    }
+
+    function switchProfile(profileId) {
+      if (!store.profiles.some(p => p.id === profileId)) return;
+      store.activeProfileId = profileId;
+      pendingSub = null;
+      closePopover();
+      saveStore();
+      renderAll();
+      const profile = getActiveProfile();
+      showToast(`Perfil activo: ${profile.name}`);
+    }
+
+    function switchTeam(teamId) {
+      const profile = getActiveProfile();
+      if (!profile.teams.some(t => t.id === teamId)) return;
+      profile.activeTeamId = teamId;
+      pendingSub = null;
+      closePopover();
+      saveStore();
+      renderAll();
+      const team = getActiveTeam();
+      showToast(`Equipo cargado: ${team.name}`);
+    }
+
+    function renderAll() {
+      const profile = getActiveProfile();
+      const team = getActiveTeam();
+
+      ["squad", "matrix", "lineups", "history"].forEach(t => {
+        document.getElementById("view-" + t).classList.toggle("active", store.tab === t);
+        document.querySelector(`.nav-btn[data-tab="${t}"]`).classList.toggle("active", store.tab === t);
+      });
+
+      document.getElementById("headerTeamTitle").textContent = `${team.name} · Pasarela`;
+      document.getElementById("headerProfileSub").textContent = `Perfil: ${profile.name} · 9–12 conv. · P1–P5 mín. 2J / 2D`;
+
+      const conv = getConvPlayers();
+      const convCount = conv.length;
+      const validConv = convCount >= 9 && convCount <= 12;
+
+      const pill = document.getElementById("convPill");
+      pill.textContent = `${convCount}/12 Conv.`;
+      pill.className = "conv-pill " + (validConv ? "ok" : "bad");
+
+      renderSquad(profile, team, conv, convCount, validConv);
+      renderMatrix(team, conv, convCount, validConv);
+      renderLineups(team, conv, convCount, validConv);
+      renderHistory(team);
+    }
+
+    function renderSquad(profile, team, conv, convCount, validConv) {
+      const profileSelect = document.getElementById("profileSelect");
+      profileSelect.innerHTML = "";
+      store.profiles.forEach(pr => {
+        const opt = document.createElement("option");
+        opt.value = pr.id;
+        opt.textContent = pr.name;
+        opt.selected = pr.id === profile.id;
+        profileSelect.appendChild(opt);
+      });
+      document.getElementById("deleteProfileBtn").disabled = store.profiles.length <= 1;
+
+      const teamSelect = document.getElementById("teamSelect");
+      teamSelect.innerHTML = "";
+      profile.teams.forEach(t => {
+        const opt = document.createElement("option");
+        opt.value = t.id;
+        opt.textContent = t.name;
+        opt.selected = t.id === team.id;
+        teamSelect.appendChild(opt);
+      });
+      document.getElementById("deleteTeamBtn").disabled = profile.teams.length <= 1;
+
+      const banner = document.getElementById("squadBanner");
+      if (validConv) {
+        banner.className = "banner ok";
+        banner.textContent = `Perfil "${profile.name}" · ${team.name}: convocatoria válida (${convCount} jugadores). En P1–P5 cada convocado debe jugar entre 2 y 3 cuartos y descansar mínimo 2. El P6 es libre.`;
+      } else if (convCount < 9) {
+        banner.className = "banner bad";
+        banner.textContent = `Perfil "${profile.name}" · ${team.name}: faltan convocados (${convCount}/12). El mínimo obligatorio es 9 y el máximo 12.`;
+      } else {
+        banner.className = "banner bad";
+        banner.textContent = `Perfil "${profile.name}" · ${team.name}: exceso de convocados (${convCount}/12). El máximo permitido es 12.`;
+      }
+
+      document.getElementById("blockNameA").value = team.blockNames.A;
+      document.getElementById("blockNameB").value = team.blockNames.B;
+      document.getElementById("blockNameC").value = team.blockNames.C;
+
+      document.getElementById("cntBlockA").textContent = `${conv.filter(p => p.block === "A").length} conv.`;
+      document.getElementById("cntBlockB").textContent = `${conv.filter(p => p.block === "B").length} conv.`;
+      document.getElementById("cntBlockC").textContent = `${conv.filter(p => p.block === "C").length} conv.`;
+
+      const list = document.getElementById("squadList");
+      list.innerHTML = "";
+
+      team.players.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "player-card" + (p.conv ? "" : " not-conv");
+
+        const top = document.createElement("div");
+        top.className = "player-card-top";
+
+        const nameWrap = document.createElement("div");
+        nameWrap.className = "player-name-wrap";
+
+        const dot = document.createElement("span");
+        dot.className = "blk-dot " + p.block;
+
+        const nameEl = document.createElement("span");
+        nameEl.className = "player-name";
+        nameEl.textContent = p.name;
+
+        const badge = document.createElement("span");
+        badge.className = "dorsal-badge";
+        badge.textContent = p.num ? String(p.num).replace(/^#/, "") : "—";
+
+        nameWrap.appendChild(dot);
+        nameWrap.appendChild(nameEl);
+        nameWrap.appendChild(badge);
+
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.className = "conv-toggle " + (p.conv ? "on" : "off");
+        toggleBtn.textContent = p.conv ? "CONVOCADO" : "NO CONVOCADO";
+        toggleBtn.addEventListener("click", () => {
+          p.conv = !p.conv;
+          if (!p.conv) {
+            for (let q = 0; q < 6; q++) {
+              team.grid[q] = team.grid[q].filter(id => id !== p.id);
+            }
+          }
+          saveStore();
+          renderAll();
+        });
+
+        top.appendChild(nameWrap);
+        top.appendChild(toggleBtn);
+
+        const bottom = document.createElement("div");
+        bottom.className = "player-card-bottom";
+
+        const pills = document.createElement("div");
+        pills.className = "block-pills";
+        ["A", "B", "C"].forEach(b => {
+          const bBtn = document.createElement("button");
+          bBtn.type = "button";
+          bBtn.className = "block-pill" + (p.block === b ? " active-" + b : "");
+          bBtn.textContent = team.blockNames[b] || ("Bloque " + b);
+          bBtn.addEventListener("click", () => {
+            p.block = b;
+            saveStore();
+            renderAll();
+          });
+          pills.appendChild(bBtn);
+        });
+
+        const rightTools = document.createElement("div");
+        rightTools.style.display = "flex";
+        rightTools.style.gap = "6px";
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "btn btn-sm";
+        editBtn.textContent = "Nombre / Núm.";
+        editBtn.addEventListener("click", () => openEditModal(p.id));
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn btn-sm";
+        delBtn.textContent = "✕";
+        delBtn.title = "Eliminar jugador";
+        delBtn.addEventListener("click", () => {
+          if (team.players.length <= 9) {
+            showToast("Mantén al menos 9 jugadores en plantilla");
+            return;
+          }
+          team.players = team.players.filter(x => x.id !== p.id);
+          for (let q = 0; q < 6; q++) {
+            team.grid[q] = team.grid[q].filter(id => id !== p.id);
+          }
+          team.injuries = team.injuries.filter(x => x.injuredId !== p.id && x.subId !== p.id);
+          saveStore();
+          renderAll();
+        });
+
+        rightTools.appendChild(editBtn);
+        rightTools.appendChild(delBtn);
+
+        bottom.appendChild(pills);
+        bottom.appendChild(rightTools);
+
+        card.appendChild(top);
+        card.appendChild(bottom);
+        list.appendChild(card);
+      });
+    }
+
+    function openEditModal(playerId) {
+      const p = getPlayerById(playerId);
+      if (!p) return;
+      editingPlayerId = playerId;
+      document.getElementById("editNameInput").value = p.name || "";
+      document.getElementById("editNumInput").value = p.num ? String(p.num).replace(/^#/, "") : "";
+      document.getElementById("editBackdrop").classList.add("open");
+      document.getElementById("editNameInput").focus();
+    }
+
+    function closeEditModal() {
+      editingPlayerId = null;
+      document.getElementById("editBackdrop").classList.remove("open");
+    }
+
+    function renderMatrix(team, conv, convCount, validConv) {
+      document.getElementById("rivalInput").value = team.rival || "";
+      document.getElementById("scoreTeamInput").value = team.scoreTeam !== undefined ? team.scoreTeam : "";
+      document.getElementById("scoreRivalInput").value = team.scoreRival !== undefined ? team.scoreRival : "";
+
+      const banner = document.getElementById("matrixBanner");
+      const subBanner = document.getElementById("subModeBanner");
+      const subText = document.getElementById("subModeText");
+
+      let periodIssues = 0;
+      for (let q = 0; q < 6; q++) {
+        const cnt = (team.grid[q] || []).filter(id => conv.some(c => c.id === id)).length;
+        if (cnt !== 5) periodIssues++;
+      }
+
+      const pasarelaIssues = conv.filter(p => {
+        const ev = evaluatePlayer(p);
+        return ev.played15 < 2 || ev.played15 > 3 || ev.rest15 < 2;
+      }).length;
+
+      if (!validConv) {
+        banner.className = "banner bad";
+        banner.textContent = `Convocatoria no válida (${convCount}/12) en ${team.name}. Revisa Plantilla para tener entre 9 y 12 convocados.`;
+      } else if (periodIssues === 0 && pasarelaIssues === 0) {
+        banner.className = "banner ok";
+        banner.textContent = `${team.name}: 5 jugadores por cuarto (P1–P6) y pasarela cumplida (2–3 jugados y ≥2 descansados en P1–P5).`;
+      } else {
+        banner.className = "banner warn";
+        const parts = [];
+        if (periodIssues > 0) parts.push(`${periodIssues} cuarto(s) no tienen exactamente 5 jugadores`);
+        if (pasarelaIssues > 0) parts.push(`${pasarelaIssues} convocado(s) pendiente(s) de cumplir 2–3J / ≥2D en P1–P5`);
+        banner.textContent = `${team.name} · Atención: ` + parts.join(" · ") + ".";
+      }
+
+      let eligibleSet = null;
+      if (pendingSub) {
+        const injP = getPlayerById(pendingSub.injuredId);
+        const list = getEligibleSubstitutes(pendingSub.period, pendingSub.injuredId);
+        eligibleSet = new Set(list);
+        subBanner.style.display = "flex";
+        if (list.length > 0) {
+          subText.innerHTML = `Lesión de <strong>${escapeHtml(injP ? formatPlayerLabel(injP) : "")}</strong> en <strong>P${pendingSub.period + 1}</strong>. Toca un jugador <strong>iluminado</strong> en esa columna (menos cuartos jugados) para que entre.`;
+        } else {
+          subText.innerHTML = `Lesión de <strong>${escapeHtml(injP ? formatPlayerLabel(injP) : "")}</strong> en <strong>P${pendingSub.period + 1}</strong>. No hay sustitutos disponibles en esa columna.`;
+        }
+      } else {
+        subBanner.style.display = "none";
+      }
+
+      const tbody = document.getElementById("matrixBody");
+      tbody.innerHTML = "";
+
+      conv.forEach(p => {
+        const ev = evaluatePlayer(p);
+        const numClean = p.num ? String(p.num).replace(/^#/, "") : "";
+        const tr = document.createElement("tr");
+
+        const tdName = document.createElement("td");
+        tdName.className = "col-player";
+        tdName.innerHTML = `
+          <div class="p-name">
+            <span class="blk-dot ${p.block}" title="${escapeHtml(team.blockNames[p.block])}"></span>
+            <span>${escapeHtml(p.name)}</span>
+            ${numClean ? `<span class="p-num">${escapeHtml(numClean)}</span>` : ""}
+          </div>
+          <div class="p-status ${ev.statusClass}">${escapeHtml(ev.statusText)}</div>
+        `;
+        tr.appendChild(tdName);
+
+        for (let q = 0; q < 6; q++) {
+          const td = document.createElement("td");
+          if (q === 5) td.classList.add("p6-col");
+
+          const inQ = (team.grid[q] || []).includes(p.id);
+          const injObj = getInjuryAt(p.id, q);
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "slot-btn" + (q === 5 ? " p6" : "") + (inQ ? " is-in" : "") + (injObj ? " is-inj" : "");
+
+          if (pendingSub && pendingSub.period === q) {
+            if (eligibleSet && eligibleSet.has(p.id)) {
+              btn.classList.add("eligible-sub");
+            } else if (p.id !== pendingSub.injuredId) {
+              btn.classList.add("ineligible-sub");
+            }
+          }
+
+          if (injObj) {
+            btn.innerHTML = crossSvgHtml(24);
+            btn.title = "Lesionado en este cuarto";
+          } else {
+            btn.textContent = inQ ? "J" : "·";
+          }
+
+          attachSlotEvents(btn, p.id, q);
+          td.appendChild(btn);
+          tr.appendChild(td);
+        }
+
+        const tdJ = document.createElement("td");
+        tdJ.innerHTML = `<span class="cnt-pill">${ev.played15}</span>`;
+        tr.appendChild(tdJ);
+
+        const tdD = document.createElement("td");
+        tdD.innerHTML = `<span class="cnt-pill">${ev.rest15}</span>`;
+        tr.appendChild(tdD);
+
+        const tdT = document.createElement("td");
+        tdT.innerHTML = `<span class="cnt-pill">${ev.total}</span>`;
+        tr.appendChild(tdT);
+
+        tbody.appendChild(tr);
+      });
+
+      const tfoot = document.getElementById("matrixFoot");
+      tfoot.innerHTML = "";
+      const footTr = document.createElement("tr");
+      const footLabel = document.createElement("td");
+      footLabel.className = "col-player";
+      footLabel.style.fontWeight = "800";
+      footLabel.style.fontSize = "11.5px";
+      footLabel.textContent = "En pista / cuarto";
+      footTr.appendChild(footLabel);
+
+      for (let q = 0; q < 6; q++) {
+        const td = document.createElement("td");
+        if (q === 5) td.classList.add("p6-col");
+        const c = (team.grid[q] || []).filter(id => conv.some(x => x.id === id)).length;
+        td.innerHTML = `<span class="period-sum ${c === 5 ? "eq5" : "neq5"}">${c}/5</span>`;
+        footTr.appendChild(td);
+      }
+
+      const emptyTd = document.createElement("td");
+      emptyTd.colSpan = 3;
+      emptyTd.style.fontSize = "10.5px";
+      emptyTd.style.color = "var(--muted)";
+      emptyTd.textContent = "P1–P5: 2–3J";
+      footTr.appendChild(emptyTd);
+      tfoot.appendChild(footTr);
+
+      renderInjuryLog(team);
+    }
+
+    function attachSlotEvents(btn, playerId, period) {
+      const startPress = (e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        longPressTriggered = false;
+        clearTimeout(longPressTimer);
+        if (period < 5) {
+          longPressTimer = setTimeout(() => {
+            longPressTriggered = true;
+            openInjuryPopover(playerId, period, btn);
+          }, 450);
+        }
+      };
+
+      const cancelPress = () => {
+        clearTimeout(longPressTimer);
+      };
+
+      btn.addEventListener("pointerdown", startPress);
+      btn.addEventListener("pointerup", cancelPress);
+      btn.addEventListener("pointerleave", cancelPress);
+      btn.addEventListener("pointercancel", cancelPress);
+
+      btn.addEventListener("contextmenu", (e) => {
+        if (period < 5) {
+          e.preventDefault();
+          clearTimeout(longPressTimer);
+          longPressTriggered = true;
+          openInjuryPopover(playerId, period, btn);
+        }
+      });
+
+      btn.addEventListener("click", () => {
+        if (longPressTriggered) {
+          longPressTriggered = false;
+          return;
+        }
+        handleSlotTap(playerId, period);
+      });
+    }
+
+    function handleSlotTap(playerId, period) {
+      const team = getActiveTeam();
+      if (pendingSub && pendingSub.period === period) {
+        const eligible = getEligibleSubstitutes(period, pendingSub.injuredId);
+        if (eligible.includes(playerId)) {
+          applySubstitution(pendingSub.injuredId, playerId, period, pendingSub.outRestOfMatch);
+          return;
+        } else if (playerId !== pendingSub.injuredId) {
+          showToast("Solo se iluminan los jugadores con menos cuartos jugados");
+          return;
+        }
+      }
+
+      const arr = team.grid[period] || [];
+      const exists = arr.includes(playerId);
+      if (exists) {
+        team.grid[period] = arr.filter(id => id !== playerId);
+      } else {
+        if (arr.length >= 5) {
+          showToast(`P${period + 1} ya tiene 5 jugadores`);
+          return;
+        }
+        team.grid[period] = [...arr, playerId];
+      }
+      saveStore();
+      renderAll();
+    }
+
+    function openInjuryPopover(playerId, period, anchorEl) {
+      const p = getPlayerById(playerId);
+      if (!p) return;
+
+      const existing = getInjuryAt(playerId, period);
+      const pop = document.getElementById("injuryPopover");
+      const backdrop = document.getElementById("popoverBackdrop");
+      const title = document.getElementById("popTitle");
+      const actions = document.getElementById("popActions");
+
+      title.textContent = `${formatPlayerLabel(p)} · Periodo P${period + 1}`;
+
+      if (existing) {
+        const subP = existing.subId ? getPlayerById(existing.subId) : null;
+        actions.innerHTML = `
+          <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+            Lesión marcada en P${period + 1}${subP ? ` · Sustituido por <strong>${escapeHtml(formatPlayerLabel(subP))}</strong>` : ""}.
+          </div>
+          <button id="popRemoveInjBtn" type="button" class="btn btn-warn btn-sm" style="width:100%;">Quitar lesión de este cuarto</button>
+        `;
+        document.getElementById("popRemoveInjBtn").addEventListener("click", () => {
+          removeInjury(playerId, period);
+          closePopover();
+        });
+      } else {
+        actions.innerHTML = `
+          <label class="pop-check">
+            <input id="popOutRest" type="checkbox" checked />
+            <span>No puede volver a jugar el resto del partido</span>
+          </label>
+          <button id="popMarkInjBtn" type="button" class="btn btn-danger btn-sm" style="width:100%;">
+            <span class="white-cross-badge">${crossSvgHtml(15)}</span>
+            <span>Marcar lesión y elegir sustituto</span>
+          </button>
+        `;
+        document.getElementById("popMarkInjBtn").addEventListener("click", () => {
+          const outRest = document.getElementById("popOutRest").checked;
+          startInjurySelection(playerId, period, outRest);
+          closePopover();
+        });
+      }
+
+      const rect = anchorEl.getBoundingClientRect();
+      const popWidth = 268;
+      let left = rect.left + rect.width / 2 - popWidth / 2;
+      left = Math.max(12, Math.min(window.innerWidth - popWidth - 12, left));
+      let top = rect.bottom + 8;
+      if (top + 170 > window.innerHeight - 76) {
+        top = Math.max(12, rect.top - 165);
+      }
+
+      pop.style.left = left + "px";
+      pop.style.top = top + "px";
+      backdrop.classList.add("open");
+      pop.classList.add("open");
+    }
+
+    function closePopover() {
+      document.getElementById("popoverBackdrop").classList.remove("open");
+      document.getElementById("injuryPopover").classList.remove("open");
+    }
+
+    function startInjurySelection(injuredId, period, outRestOfMatch) {
+      const team = getActiveTeam();
+      if (!(team.grid[period] || []).includes(injuredId)) {
+        if ((team.grid[period] || []).length < 5) {
+          team.grid[period].push(injuredId);
+        }
+      }
+
+      const existingIdx = team.injuries.findIndex(x => x.injuredId === injuredId && x.period === period);
+      const record = {
+        id: "inj_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+        period,
+        injuredId,
+        subId: null,
+        outRestOfMatch
+      };
+      if (existingIdx >= 0) {
+        team.injuries[existingIdx] = record;
+      } else {
+        team.injuries.push(record);
+      }
+
+      pendingSub = { period, injuredId, outRestOfMatch };
+      saveStore();
+      renderAll();
+
+      const elig = getEligibleSubstitutes(period, injuredId);
+      if (!elig.length) {
+        showToast("Lesión marcada. No hay sustituto elegible en este cuarto");
+      } else {
+        showToast("Toca un jugador iluminado en esa columna");
+      }
+    }
+
+    function applySubstitution(injuredId, subId, period, outRestOfMatch) {
+      const team = getActiveTeam();
+      const arr = team.grid[period] || [];
+      team.grid[period] = arr.map(id => (id === injuredId ? subId : id));
+
+      if (outRestOfMatch) {
+        for (let q = period + 1; q < 6; q++) {
+          team.grid[q] = (team.grid[q] || []).filter(id => id !== injuredId);
+        }
+      }
+
+      const rec = team.injuries.find(x => x.injuredId === injuredId && x.period === period);
+      if (rec) rec.subId = subId;
+
+      pendingSub = null;
+      saveStore();
+      renderAll();
+      const subP = getPlayerById(subId);
+      showToast(`Entra ${subP ? formatPlayerLabel(subP) : "sustituto"} en P${period + 1}`);
+    }
+
+    function removeInjury(playerId, period) {
+      const team = getActiveTeam();
+      team.injuries = team.injuries.filter(x => !(x.injuredId === playerId && x.period === period));
+      if (pendingSub && pendingSub.injuredId === playerId && pendingSub.period === period) {
+        pendingSub = null;
+      }
+      saveStore();
+      renderAll();
+      showToast("Lesión eliminada");
+    }
+
+    function renderInjuryLog(team) {
+      const card = document.getElementById("injuryLogCard");
+      const list = document.getElementById("injuryLogList");
+      if (!team.injuries.length) {
+        card.style.display = "none";
+        return;
+      }
+      card.style.display = "block";
+      list.innerHTML = "";
+      team.injuries.forEach(item => {
+        const injP = getPlayerById(item.injuredId);
+        const subP = item.subId ? getPlayerById(item.subId) : null;
+        const row = document.createElement("div");
+        row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px;";
+        row.innerHTML = `
+          <div>
+            <strong>P${item.period + 1}</strong> · ${escapeHtml(injP ? formatPlayerLabel(injP) : "?")}
+            ${subP ? `→ entra <strong>${escapeHtml(formatPlayerLabel(subP))}</strong>` : "(sin sustituto)"}
+            ${item.outRestOfMatch ? "· <em>Baja resto</em>" : ""}
+          </div>
+        `;
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "btn btn-sm";
+        del.textContent = "Quitar";
+        del.addEventListener("click", () => removeInjury(item.injuredId, item.period));
+        row.appendChild(del);
+        list.appendChild(row);
+      });
+    }
+
+    function generateSuggestedRotation() {
+      const team = getActiveTeam();
+      const conv = getConvPlayers();
+      if (conv.length < 9 || conv.length > 12) {
+        showToast("Necesitas entre 9 y 12 convocados");
+        return;
+      }
+
+      const n = conv.length;
+      const totalSlots15 = 25;
+      const basePlays = Math.floor(totalSlots15 / n);
+      let extraPlays = totalSlots15 % n;
+
+      const byBlock = { A: [], B: [], C: [] };
+      conv.forEach(p => byBlock[p.block].push(p.id));
+
+      const targetPlays = new Map();
+      conv.forEach(p => targetPlays.set(p.id, basePlays));
+
+      let blockPtr = 0;
+      const blockOrder = ["A", "B", "C"];
+      while (extraPlays > 0) {
+        let assigned = false;
+        for (let k = 0; k < 3 && extraPlays > 0; k++) {
+          const b = blockOrder[(blockPtr + k) % 3];
+          const cand = byBlock[b].find(id => targetPlays.get(id) < 3);
+          if (cand) {
+            targetPlays.set(cand, targetPlays.get(cand) + 1);
+            extraPlays--;
+            assigned = true;
+          }
+        }
+        if (!assigned) {
+          const fallback = conv.find(p => targetPlays.get(p.id) < 3);
+          if (!fallback) break;
+          targetPlays.set(fallback.id, targetPlays.get(fallback.id) + 1);
+          extraPlays--;
+        }
+        blockPtr = (blockPtr + 1) % 3;
+      }
+
+      const remaining = new Map(targetPlays);
+      const lastPlayed = new Map();
+      conv.forEach(p => lastPlayed.set(p.id, -99));
+
+      const newGrid = emptyGrid();
+      newGrid[5] = (team.grid[5] || []).filter(id => conv.some(c => c.id === id));
+
+      for (let q = 0; q < 5; q++) {
+        const qCountByBlock = { A: 0, B: 0, C: 0 };
+        const chosen = [];
+
+        while (chosen.length < 5) {
+          const periodsLeft = 5 - q;
+          const avail = conv.filter(p => {
+            if (chosen.includes(p.id)) return false;
+            if (remaining.get(p.id) <= 0) return false;
+            const prev1 = q >= 1 && newGrid[q - 1].includes(p.id);
+            const prev2 = q >= 2 && newGrid[q - 2].includes(p.id);
+            if (prev1 && prev2) return false;
+            return true;
+          });
+
+          let pool = avail;
+          if (!pool.length) {
+            pool = conv.filter(p => !chosen.includes(p.id) && remaining.get(p.id) > 0);
+          }
+          if (!pool.length) {
+            pool = conv.filter(p => !chosen.includes(p.id));
+          }
+
+          pool.sort((a, b) => {
+            const remA = remaining.get(a.id);
+            const remB = remaining.get(b.id);
+            const urgA = remA >= periodsLeft ? 1 : 0;
+            const urgB = remB >= periodsLeft ? 1 : 0;
+            if (urgB !== urgA) return urgB - urgA;
+
+            const bCntA = qCountByBlock[a.block];
+            const bCntB = qCountByBlock[b.block];
+            if (bCntA !== bCntB) return bCntA - bCntB;
+
+            if (remB !== remA) return remB - remA;
+
+            return lastPlayed.get(a.id) - lastPlayed.get(b.id);
+          });
+
+          const pick = pool[0];
+          chosen.push(pick.id);
+          qCountByBlock[pick.block]++;
+          remaining.set(pick.id, Math.max(0, remaining.get(pick.id) - 1));
+          lastPlayed.set(pick.id, q);
+        }
+
+        newGrid[q] = chosen;
+      }
+
+      team.grid = newGrid;
+      team.injuries = [];
+      pendingSub = null;
+      saveStore();
+      renderAll();
+      showToast("Rotación P1–P5 generada y equilibrada por bloques");
+    }
+
+    function renderLineups(team, conv, convCount, validConv) {
+      const banner = document.getElementById("lineupsBanner");
+      const rivalTxt = team.rival ? ` vs ${team.rival}` : "";
+      const scoreTxt = (team.scoreTeam !== "" || team.scoreRival !== "")
+        ? ` · Puntos: ${team.scoreTeam || 0} - ${team.scoreRival || 0}`
+        : "";
+
+      if (!validConv) {
+        banner.className = "banner bad";
+        banner.textContent = `${team.name}${rivalTxt}: revisa la convocatoria (${convCount}/12) en la pestaña Plantilla.`;
+      } else {
+        banner.className = "banner";
+        banner.textContent = `${team.name}${rivalTxt}${scoreTxt} · Bloques: A = ${team.blockNames.A} · B = ${team.blockNames.B} · C = ${team.blockNames.C}.`;
+      }
+
+      const container = document.getElementById("lineupsContainer");
+      container.innerHTML = "";
+
+      for (let q = 0; q < 6; q++) {
+        const ids = (team.grid[q] || []).filter(id => conv.some(c => c.id === id));
+        const playersInQ = ids.map(id => getPlayerById(id)).filter(Boolean);
+
+        const mix = { A: 0, B: 0, C: 0 };
+        playersInQ.forEach(p => { mix[p.block] = (mix[p.block] || 0) + 1; });
+
+        const card = document.createElement("div");
+        card.className = "q-card" + (q === 5 ? " p6" : "");
+
+        const top = document.createElement("div");
+        top.className = "q-top";
+        top.innerHTML = `
+          <div class="q-title">Periodo ${q + 1} ${q === 5 ? "(Libre)" : "(Pasarela)"} · ${playersInQ.length}/5</div>
+          <div class="q-mix">
+            <span class="mix-tag">${escapeHtml(team.blockNames.A)}: ${mix.A}</span>
+            <span class="mix-tag">${escapeHtml(team.blockNames.B)}: ${mix.B}</span>
+            <span class="mix-tag">${escapeHtml(team.blockNames.C)}: ${mix.C}</span>
+          </div>
+        `;
+
+        const chips = document.createElement("div");
+        chips.className = "q-players";
+        if (!playersInQ.length) {
+          chips.innerHTML = `<span style="font-size:12px;color:var(--muted);">Sin jugadores asignados todavía</span>`;
+        } else {
+          playersInQ.forEach(p => {
+            const numClean = p.num ? String(p.num).replace(/^#/, "") : "";
+            const chip = document.createElement("span");
+            chip.className = "q-chip";
+            chip.innerHTML = `
+              <span class="blk-dot ${p.block}"></span>
+              <span>${escapeHtml(p.name)}</span>
+              ${numClean ? `<span class="q-chip-num">${escapeHtml(numClean)}</span>` : ""}
+            `;
+            chips.appendChild(chip);
+          });
+        }
+
+        card.appendChild(top);
+        card.appendChild(chips);
+
+        const qInj = team.injuries.filter(x => x.period === q);
+        if (qInj.length) {
+          const notes = document.createElement("div");
+          notes.className = "q-notes";
+          notes.innerHTML = qInj.map(x => {
+            const injP = getPlayerById(x.injuredId);
+            const subP = x.subId ? getPlayerById(x.subId) : null;
+            return `Lesión de <strong>${escapeHtml(injP ? formatPlayerLabel(injP) : "?")}</strong>${subP ? ` → entra <strong>${escapeHtml(formatPlayerLabel(subP))}</strong>` : ""}`;
+          }).join(" · ");
+          card.appendChild(notes);
+        }
+
+        container.appendChild(card);
+      }
+    }
+
+    function openFinishModal() {
+      const team = getActiveTeam();
+      document.getElementById("finishRivalInput").value = team.rival || "";
+      document.getElementById("finishScoreTeam").value = team.scoreTeam !== undefined ? team.scoreTeam : "";
+      document.getElementById("finishScoreRival").value = team.scoreRival !== undefined ? team.scoreRival : "";
+      document.getElementById("finishNotesInput").value = "";
+      document.getElementById("finishSummaryLine").textContent = `${team.name} · Guarda configuración, puntos y lectura para la vuelta`;
+      document.getElementById("finishBackdrop").classList.add("open");
+      document.getElementById("finishRivalInput").focus();
+    }
+
+    function closeFinishModal() {
+      document.getElementById("finishBackdrop").classList.remove("open");
+    }
+
+    function saveMatchToHistory() {
+      const team = getActiveTeam();
+      const rival = document.getElementById("finishRivalInput").value.trim().slice(0, 32) || "Rival sin nombre";
+      const sTeam = document.getElementById("finishScoreTeam").value.trim();
+      const sRival = document.getElementById("finishScoreRival").value.trim();
+      const notes = document.getElementById("finishNotesInput").value.trim().slice(0, 500);
+
+      const snapshotPlayers = team.players.map(p => ({
+        id: p.id,
+        num: p.num ? String(p.num).replace(/^#/, "") : "",
+        name: p.name,
+        conv: Boolean(p.conv),
+        block: p.block
+      }));
+
+      const entry = {
+        id: "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+        date: new Date().toLocaleDateString("es-ES", { day: "2-digit", month: "2-digit", year: "numeric" }),
+        rival,
+        scoreTeam: sTeam === "" ? 0 : Math.max(0, parseInt(sTeam, 10) || 0),
+        scoreRival: sRival === "" ? 0 : Math.max(0, parseInt(sRival, 10) || 0),
+        notes,
+        blockNames: { ...team.blockNames },
+        playersSnapshot: snapshotPlayers,
+        grid: cloneGrid(team.grid),
+        injuries: team.injuries.map(x => ({ ...x }))
+      };
+
+      if (!Array.isArray(team.history)) team.history = [];
+      team.history.unshift(entry);
+
+      team.rival = "";
+      team.scoreTeam = "";
+      team.scoreRival = "";
+      team.grid = emptyGrid();
+      team.injuries = [];
+      pendingSub = null;
+
+      closeFinishModal();
+      store.tab = "history";
+      saveStore();
+      renderAll();
+      showToast(`Partido vs ${rival} guardado en Histórico`);
+    }
+
+    function loadHistoryEntryIntoCurrent(entryId) {
+      const team = getActiveTeam();
+      const entry = (team.history || []).find(x => x.id === entryId);
+      if (!entry) return;
+      if (!confirm(`¿Cargar la configuración de cuartos vs "${entry.rival}" en la Matriz actual para prepararla o compararla?`)) return;
+
+      team.rival = entry.rival || "";
+      team.scoreTeam = "";
+      team.scoreRival = "";
+      team.grid = cloneGrid(entry.grid);
+      team.injuries = Array.isArray(entry.injuries) ? entry.injuries.map(x => ({ ...x })) : [];
+      pendingSub = null;
+      store.tab = "matrix";
+      saveStore();
+      renderAll();
+      showToast(`Cargada rotación vs ${entry.rival}`);
+    }
+
+    function deleteHistoryEntry(entryId) {
+      const team = getActiveTeam();
+      if (!confirm("¿Borrar este partido del histórico?")) return;
+      team.history = (team.history || []).filter(x => x.id !== entryId);
+      saveStore();
+      renderAll();
+      showToast("Registro eliminado");
+    }
+
+    function renderHistory(team) {
+      const list = Array.isArray(team.history) ? team.history : [];
+      const banner = document.getElementById("historyBanner");
+      const container = document.getElementById("historyContainer");
+
+      let wins = 0, losses = 0, draws = 0;
+      list.forEach(m => {
+        if (m.scoreTeam > m.scoreRival) wins++;
+        else if (m.scoreTeam < m.scoreRival) losses++;
+        else draws++;
+      });
+
+      banner.className = "banner";
+      banner.textContent = `${team.name} · ${list.length} partido(s) guardado(s): ${wins}V · ${losses}D · ${draws}E`;
+
+      container.innerHTML = "";
+      if (!list.length) {
+        container.innerHTML = `<div class="card"><div class="card-sub" style="margin:0;">Aún no hay partidos guardados en este equipo. Cuando termines un partido en <strong>Matriz</strong>, pulsa <strong>Finalizar y guardar</strong> para registrar rival, puntos y lectura para la vuelta.</div></div>`;
+        return;
+      }
+
+      list.forEach(m => {
+        const diff = m.scoreTeam - m.scoreRival;
+        let resClass = "draw";
+        let resLabel = `E · ${m.scoreTeam}-${m.scoreRival} pts`;
+        if (diff > 0) {
+          resClass = "win";
+          resLabel = `V (+${diff}) · ${m.scoreTeam}-${m.scoreRival} pts`;
+        } else if (diff < 0) {
+          resClass = "loss";
+          resLabel = `D (${diff}) · ${m.scoreTeam}-${m.scoreRival} pts`;
+        }
+
+        const snapMap = new Map((m.playersSnapshot || []).map(p => [p.id, p]));
+
+        const card = document.createElement("div");
+        card.className = "h-card";
+
+        const head = document.createElement("div");
+        head.className = "h-head";
+        head.innerHTML = `
+          <div>
+            <div class="h-rival">${escapeHtml(team.name)} vs ${escapeHtml(m.rival)}</div>
+            <div class="h-date">Fecha: ${escapeHtml(m.date || "—")}</div>
+          </div>
+          <span class="res-badge ${resClass}">${escapeHtml(resLabel)}</span>
+        `;
+        card.appendChild(head);
+
+        if (m.notes) {
+          const reading = document.createElement("div");
+          reading.className = "h-reading";
+          reading.textContent = `Lectura para la vuelta:\n${m.notes}`;
+          card.appendChild(reading);
+        }
+
+        const periodsGrid = document.createElement("div");
+        periodsGrid.className = "h-periods-mini";
+        for (let q = 0; q < 6; q++) {
+          const ids = (m.grid && m.grid[q]) || [];
+          const names = ids.map(id => {
+            const sp = snapMap.get(id) || getPlayerById(id);
+            if (!sp) return id;
+            const nClean = sp.num ? String(sp.num).replace(/^#/, "") : "";
+            return nClean ? `${sp.name} ${nClean}` : sp.name;
+          });
+          const mix = { A: 0, B: 0, C: 0 };
+          ids.forEach(id => {
+            const sp = snapMap.get(id) || getPlayerById(id);
+            if (sp && mix[sp.block] !== undefined) mix[sp.block]++;
+          });
+
+          const box = document.createElement("div");
+          box.className = "h-p-box";
+          box.innerHTML = `
+            <strong>P${q + 1} (${mix.A}A·${mix.B}B·${mix.C}C)</strong>
+            <span>${names.length ? escapeHtml(names.join(", ")) : "—"}</span>
+          `;
+          periodsGrid.appendChild(box);
+        }
+        card.appendChild(periodsGrid);
+
+        const actions = document.createElement("div");
+        actions.className = "h-actions";
+
+        const loadBtn = document.createElement("button");
+        loadBtn.type = "button";
+        loadBtn.className = "btn btn-sm btn-primary";
+        loadBtn.textContent = "Cargar rotación en Matriz";
+        loadBtn.addEventListener("click", () => loadHistoryEntryIntoCurrent(m.id));
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn btn-sm";
+        delBtn.textContent = "Borrar";
+        delBtn.addEventListener("click", () => deleteHistoryEntry(m.id));
+
+        actions.appendChild(loadBtn);
+        actions.appendChild(delBtn);
+        card.appendChild(actions);
+
+        container.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Listeners de perfiles
+    document.getElementById("profileSelect").addEventListener("change", (e) => {
+      switchProfile(e.target.value);
+    });
+
+    document.getElementById("newProfileBtn").addEventListener("click", () => {
+      const name = prompt("Nombre del nuevo perfil (entrenador):", `Entrenador ${store.profiles.length + 1}`);
+      if (name === null) return;
+      const pr = createProfile(name.trim() || `Entrenador ${store.profiles.length + 1}`);
+      store.profiles.push(pr);
+      store.activeProfileId = pr.id;
+      pendingSub = null;
+      saveStore();
+      renderAll();
+      showToast(`Creado perfil: ${pr.name}`);
+    });
+
+    document.getElementById("renameProfileBtn").addEventListener("click", () => {
+      const pr = getActiveProfile();
+      const next = prompt("Nuevo nombre del perfil:", pr.name);
+      if (next === null || !next.trim()) return;
+      pr.name = next.trim().slice(0, 28);
+      saveStore();
+      renderAll();
+      showToast("Nombre del perfil actualizado");
+    });
+
+    document.getElementById("deleteProfileBtn").addEventListener("click", () => {
+      if (store.profiles.length <= 1) {
+        showToast("Debe quedar al menos un perfil");
+        return;
+      }
+      const pr = getActiveProfile();
+      if (!confirm(`¿Borrar el perfil "${pr.name}" y todos sus equipos e históricos?`)) return;
+      store.profiles = store.profiles.filter(x => x.id !== pr.id);
+      store.activeProfileId = store.profiles[0].id;
+      pendingSub = null;
+      saveStore();
+      renderAll();
+      showToast("Perfil eliminado");
+    });
+
+    // Listeners globales y de equipos
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => setTab(btn.dataset.tab));
+    });
+
+    document.getElementById("teamSelect").addEventListener("change", (e) => {
+      switchTeam(e.target.value);
+    });
+
+    document.getElementById("newTeamBtn").addEventListener("click", () => {
+      const profile = getActiveProfile();
+      const name = prompt("Nombre del nuevo equipo:", `Equipo ${profile.teams.length + 1}`);
+      if (name === null) return;
+      const t = createTeam(name.trim() || `Equipo ${profile.teams.length + 1}`);
+      profile.teams.push(t);
+      profile.activeTeamId = t.id;
+      pendingSub = null;
+      saveStore();
+      renderAll();
+      showToast(`Creado ${t.name}`);
+    });
+
+    document.getElementById("renameTeamBtn").addEventListener("click", () => {
+      const team = getActiveTeam();
+      const next = prompt("Nuevo nombre del equipo:", team.name);
+      if (next === null || !next.trim()) return;
+      team.name = next.trim().slice(0, 28);
+      saveStore();
+      renderAll();
+      showToast("Nombre del equipo actualizado");
+    });
+
+    document.getElementById("duplicateTeamBtn").addEventListener("click", () => {
+      const profile = getActiveProfile();
+      const team = getActiveTeam();
+      const copy = createTeam(`${team.name} (copia)`, team.players);
+      copy.blockNames = { ...team.blockNames };
+      profile.teams.push(copy);
+      profile.activeTeamId = copy.id;
+      pendingSub = null;
+      saveStore();
+      renderAll();
+      showToast(`Duplicado como ${copy.name}`);
+    });
+
+    document.getElementById("deleteTeamBtn").addEventListener("click", () => {
+      const profile = getActiveProfile();
+      if (profile.teams.length <= 1) {
+        showToast("Debe quedar al menos un equipo en el perfil");
+        return;
+      }
+      const team = getActiveTeam();
+      if (!confirm(`¿Eliminar el equipo "${team.name}" y su planificación/histórico guardado?`)) return;
+      profile.teams = profile.teams.filter(t => t.id !== team.id);
+      profile.activeTeamId = profile.teams[0].id;
+      pendingSub = null;
+      saveStore();
+      renderAll();
+      showToast("Equipo eliminado");
+    });
+
+    ["A", "B", "C"].forEach(b => {
+      const inp = document.getElementById("blockName" + b);
+      inp.addEventListener("input", () => {
+        const team = getActiveTeam();
+        team.blockNames[b] = inp.value;
+        saveStore();
+      });
+      inp.addEventListener("change", () => {
+        const team = getActiveTeam();
+        if (!inp.value.trim()) {
+          team.blockNames[b] = "Bloque " + b;
+          inp.value = team.blockNames[b];
+        }
+        saveStore();
+        renderAll();
+      });
+    });
+
+    document.getElementById("rivalInput").addEventListener("input", (e) => {
+      getActiveTeam().rival = e.target.value;
+      saveStore();
+    });
+    document.getElementById("scoreTeamInput").addEventListener("input", (e) => {
+      getActiveTeam().scoreTeam = e.target.value;
+      saveStore();
+    });
+    document.getElementById("scoreRivalInput").addEventListener("input", (e) => {
+      getActiveTeam().scoreRival = e.target.value;
+      saveStore();
+    });
+
+    document.getElementById("addPlayerForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const team = getActiveTeam();
+      if (team.players.length >= 16) {
+        showToast("Máximo 16 jugadores en plantilla");
+        return;
+      }
+      const nameInp = document.getElementById("newPlayerName");
+      const numInp = document.getElementById("newPlayerNum");
+      const blkSel = document.getElementById("newPlayerBlock");
+      const name = nameInp.value.trim().slice(0, 24);
+      const num = numInp.value.trim().replace(/^#/, "").slice(0, 3);
+      if (!name) return;
+
+      const convCount = getConvPlayers().length;
+      team.players.push({
+        id: "p_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+        num,
+        name,
+        conv: convCount < 12,
+        block: blkSel.value
+      });
+      nameInp.value = "";
+      numInp.value = "";
+      saveStore();
+      renderAll();
+      showToast("Jugador añadido");
+    });
+
+    document.getElementById("editCancelBtn").addEventListener("click", closeEditModal);
+    document.getElementById("editBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "editBackdrop") closeEditModal();
+    });
+    document.getElementById("editSaveBtn").addEventListener("click", () => {
+      if (!editingPlayerId) return;
+      const p = getPlayerById(editingPlayerId);
+      if (!p) return;
+      const nextName = document.getElementById("editNameInput").value.trim().slice(0, 24);
+      const nextNum = document.getElementById("editNumInput").value.trim().replace(/^#/, "").slice(0, 3);
+      if (nextName) p.name = nextName;
+      p.num = nextNum;
+      closeEditModal();
+      saveStore();
+      renderAll();
+      showToast("Datos actualizados");
+    });
+
+    document.getElementById("finishMatchBtn").addEventListener("click", openFinishModal);
+    document.getElementById("finishCancelBtn").addEventListener("click", closeFinishModal);
+    document.getElementById("finishBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "finishBackdrop") closeFinishModal();
+    });
+    document.getElementById("finishConfirmBtn").addEventListener("click", saveMatchToHistory);
+
+    document.getElementById("suggestBtn").addEventListener("click", generateSuggestedRotation);
+
+    document.getElementById("clearMatchBtn").addEventListener("click", () => {
+      const team = getActiveTeam();
+      if (!confirm(`¿Limpiar todos los cuartos, puntos y lesiones de este partido en "${team.name}" sin guardar en el histórico?`)) return;
+      team.rival = "";
+      team.scoreTeam = "";
+      team.scoreRival = "";
+      team.grid = emptyGrid();
+      team.injuries = [];
+      pendingSub = null;
+      saveStore();
+      renderAll();
+      showToast("Partido limpiado");
+    });
+
+    document.getElementById("cancelSubBtn").addEventListener("click", () => {
+      pendingSub = null;
+      renderAll();
+    });
+
+    document.getElementById("popCloseBtn").addEventListener("click", closePopover);
+    document.getElementById("popoverBackdrop").addEventListener("click", closePopover);
+
+    renderAll();
+  </script>
+</body>
+</html>
