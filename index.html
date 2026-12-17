@@ -310,7 +310,7 @@
       gap: 6px;
     }
 
-    /* Bloques editables */
+    /* Bloques editables con Editar / Guardar */
     .blocks-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -341,12 +341,19 @@
       justify-content: space-between;
       font-size: 11px;
       color: var(--muted);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
       font-weight: 700;
     }
 
+    .block-edit-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .block-input {
-      width: 100%;
+      flex: 1;
+      min-width: 0;
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border-strong);
@@ -354,6 +361,14 @@
       padding: 7px 9px;
       font-size: 13px;
       font-weight: 700;
+    }
+
+    .block-input:disabled {
+      background: rgba(9, 13, 22, 0.45);
+      color: var(--muted);
+      border-color: var(--border);
+      opacity: 0.9;
+      cursor: not-allowed;
     }
 
     /* Plantilla */
@@ -1104,9 +1119,9 @@
       </div>
 
       <div class="card">
-        <div class="card-title">3 Bloques de nivel (título editable)</div>
+        <div class="card-title">3 Bloques de nivel</div>
         <div class="card-sub">
-          Agrupa los jugadores en 3 bloques (sin límite fijo por bloque) para equilibrar mejor cada cuarto al generar la rotación sugerida.
+          Pulsa <strong>Editar</strong> para cambiar el nombre de un bloque y <strong>Guardar</strong> para bloquearlo de nuevo.
         </div>
         <div class="blocks-grid">
           <div class="block-box a">
@@ -1114,21 +1129,30 @@
               <span>BLOQUE A</span>
               <span id="cntBlockA">0 conv.</span>
             </div>
-            <input id="blockNameA" class="block-input" type="text" maxlength="24" placeholder="Ej. Nivel Alto / A" />
+            <div class="block-edit-row">
+              <input id="blockNameA" class="block-input" type="text" maxlength="24" placeholder="Ej. Nivel Alto / A" disabled />
+              <button id="toggleBlockA" type="button" class="btn btn-sm">Editar</button>
+            </div>
           </div>
           <div class="block-box b">
             <div class="block-label-row">
               <span>BLOQUE B</span>
               <span id="cntBlockB">0 conv.</span>
             </div>
-            <input id="blockNameB" class="block-input" type="text" maxlength="24" placeholder="Ej. Nivel Medio / B" />
+            <div class="block-edit-row">
+              <input id="blockNameB" class="block-input" type="text" maxlength="24" placeholder="Ej. Nivel Medio / B" disabled />
+              <button id="toggleBlockB" type="button" class="btn btn-sm">Editar</button>
+            </div>
           </div>
           <div class="block-box c">
             <div class="block-label-row">
               <span>BLOQUE C</span>
               <span id="cntBlockC">0 conv.</span>
             </div>
-            <input id="blockNameC" class="block-input" type="text" maxlength="24" placeholder="Ej. En desarrollo / C" />
+            <div class="block-edit-row">
+              <input id="blockNameC" class="block-input" type="text" maxlength="24" placeholder="Ej. En desarrollo / C" disabled />
+              <button id="toggleBlockC" type="button" class="btn btn-sm">Editar</button>
+            </div>
           </div>
         </div>
       </div>
@@ -1447,6 +1471,7 @@
     let pendingSub = null;
     let editingPlayerId = null;
     let textModalCallback = null;
+    let editingBlocks = { A: false, B: false, C: false };
     let longPressTimer = null;
     let longPressTriggered = false;
 
@@ -1663,6 +1688,7 @@
     function switchProfile(profileId) {
       if (!store.profiles.some(p => p.id === profileId)) return;
       store.activeProfileId = profileId;
+      editingBlocks = { A: false, B: false, C: false };
       pendingSub = null;
       closePopover();
       saveStore();
@@ -1675,6 +1701,7 @@
       const profile = getActiveProfile();
       if (!profile.teams.some(t => t.id === teamId)) return;
       profile.activeTeamId = teamId;
+      editingBlocks = { A: false, B: false, C: false };
       pendingSub = null;
       closePopover();
       saveStore();
@@ -1744,9 +1771,17 @@
         banner.textContent = `Perfil "${profile.name}" · ${team.name}: exceso de convocados (${convCount}/12). El máximo permitido es 12.`;
       }
 
-      document.getElementById("blockNameA").value = team.blockNames.A;
-      document.getElementById("blockNameB").value = team.blockNames.B;
-      document.getElementById("blockNameC").value = team.blockNames.C;
+      ["A", "B", "C"].forEach(b => {
+        const inp = document.getElementById("blockName" + b);
+        const btn = document.getElementById("toggleBlock" + b);
+        const isEditing = Boolean(editingBlocks[b]);
+        if (!isEditing) {
+          inp.value = team.blockNames[b];
+        }
+        inp.disabled = !isEditing;
+        btn.textContent = isEditing ? "Guardar" : "Editar";
+        btn.className = isEditing ? "btn btn-sm btn-success" : "btn btn-sm";
+      });
 
       document.getElementById("cntBlockA").textContent = `${conv.filter(p => p.block === "A").length} conv.`;
       document.getElementById("cntBlockB").textContent = `${conv.filter(p => p.block === "B").length} conv.`;
@@ -2685,6 +2720,7 @@
           const pr = createProfile(rawName.trim() || `Entrenador ${store.profiles.length + 1}`);
           store.profiles.push(pr);
           store.activeProfileId = pr.id;
+          editingBlocks = { A: false, B: false, C: false };
           pendingSub = null;
           saveStore();
           renderAll();
@@ -2721,6 +2757,7 @@
       if (!confirm(`¿Borrar el perfil "${pr.name}" y todos sus equipos e históricos?`)) return;
       store.profiles = store.profiles.filter(x => x.id !== pr.id);
       store.activeProfileId = store.profiles[0].id;
+      editingBlocks = { A: false, B: false, C: false };
       pendingSub = null;
       saveStore();
       renderAll();
@@ -2748,6 +2785,7 @@
           const t = createTeam(rawName.trim() || `Equipo ${profile.teams.length + 1}`);
           profile.teams.push(t);
           profile.activeTeamId = t.id;
+          editingBlocks = { A: false, B: false, C: false };
           pendingSub = null;
           saveStore();
           renderAll();
@@ -2782,6 +2820,7 @@
       copy.blockNames = { ...team.blockNames };
       profile.teams.push(copy);
       profile.activeTeamId = copy.id;
+      editingBlocks = { A: false, B: false, C: false };
       pendingSub = null;
       saveStore();
       renderAll();
@@ -2798,6 +2837,7 @@
       if (!confirm(`¿Eliminar el equipo "${team.name}" y su planificación/histórico guardado?`)) return;
       profile.teams = profile.teams.filter(t => t.id !== team.id);
       profile.activeTeamId = profile.teams[0].id;
+      editingBlocks = { A: false, B: false, C: false };
       pendingSub = null;
       saveStore();
       renderAll();
@@ -2806,19 +2846,41 @@
 
     ["A", "B", "C"].forEach(b => {
       const inp = document.getElementById("blockName" + b);
-      inp.addEventListener("input", () => {
+      const btn = document.getElementById("toggleBlock" + b);
+
+      const saveBlock = () => {
         const team = getActiveTeam();
-        team.blockNames[b] = inp.value;
-        saveStore();
-      });
-      inp.addEventListener("change", () => {
-        const team = getActiveTeam();
-        if (!inp.value.trim()) {
-          team.blockNames[b] = "Bloque " + b;
-          inp.value = team.blockNames[b];
-        }
+        const cleaned = inp.value.trim().slice(0, 24);
+        team.blockNames[b] = cleaned || ("Bloque " + b);
+        editingBlocks[b] = false;
         saveStore();
         renderAll();
+        showToast(`Guardado ${team.blockNames[b]}`);
+      };
+
+      btn.addEventListener("click", () => {
+        if (!editingBlocks[b]) {
+          editingBlocks[b] = true;
+          renderAll();
+          const targetInp = document.getElementById("blockName" + b);
+          targetInp.focus();
+          targetInp.select();
+        } else {
+          saveBlock();
+        }
+      });
+
+      inp.addEventListener("keydown", (e) => {
+        if (!editingBlocks[b]) return;
+        if (e.key === "Enter") {
+          e.preventDefault();
+          saveBlock();
+        } else if (e.key === "Escape") {
+          const team = getActiveTeam();
+          inp.value = team.blockNames[b];
+          editingBlocks[b] = false;
+          renderAll();
+        }
       });
     });
 
