@@ -1459,17 +1459,17 @@
 
   <script>
     const STORAGE_KEY = "pasarela_alevin_cm_profiles_v1";
-    const DEFAULT_PROFILE_NAME = "entrenador ejemplo";
-    const DEFAULT_TEAM_NAME = "equipo ejemplo";
-    const DEFAULT_BLOCK_NAMES = { A: "ejemplo A", B: "ejemplo B", C: "ejemplo C" };
+    const DEFAULT_PROFILE_NAME = "Ejemplo entrenador";
+    const DEFAULT_TEAM_NAME = "Ejemplo equipo";
+    const DEFAULT_BLOCK_NAMES = { A: "Ejemplo A", B: "Ejemplo B", C: "Ejemplo C" };
 
     const DEFAULT_PLAYERS = [
-      { id: "p1", num: "1", name: "ejemplo", conv: true, block: "A" }
+      { id: "p1", num: "1", name: "Ejemplo", conv: true, block: "A" }
     ];
 
     function getBlockLabel(team, code) {
       const custom = team && team.blockNames && String(team.blockNames[code] || "").trim();
-      return custom || DEFAULT_BLOCK_NAMES[code] || ("ejemplo " + code);
+      return custom || DEFAULT_BLOCK_NAMES[code] || ("Ejemplo " + code);
     }
 
     function emptyGrid() {
