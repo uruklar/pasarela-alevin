@@ -1212,6 +1212,21 @@
     </section>
   </main>
 
+  <!-- Modal texto (perfil / equipo) -->
+  <div id="textModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div id="textModalTitle" class="card-title" style="margin-bottom:10px;">Título</div>
+      <div class="edit-field">
+        <label id="textModalLabel" for="textModalInput">Nombre</label>
+        <input id="textModalInput" type="text" maxlength="28" placeholder="" />
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+        <button id="textModalCancelBtn" type="button" class="btn btn-sm">Cancelar</button>
+        <button id="textModalSaveBtn" type="button" class="btn btn-primary btn-sm">Guardar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal editar nombre y número -->
   <div id="editBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
@@ -1405,6 +1420,7 @@
     let store = loadStore();
     let pendingSub = null;
     let editingPlayerId = null;
+    let textModalCallback = null;
     let longPressTimer = null;
     let longPressTriggered = false;
 
@@ -1484,6 +1500,24 @@
       t.classList.add("show");
       clearTimeout(showToast._timer);
       showToast._timer = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function openTextModal({ title, label, initialValue, placeholder, maxLength, onSave }) {
+      textModalCallback = onSave;
+      document.getElementById("textModalTitle").textContent = title;
+      document.getElementById("textModalLabel").textContent = label;
+      const input = document.getElementById("textModalInput");
+      input.maxLength = maxLength || 28;
+      input.placeholder = placeholder || "";
+      input.value = initialValue || "";
+      document.getElementById("textModalBackdrop").classList.add("open");
+      input.focus();
+      input.select();
+    }
+
+    function closeTextModal() {
+      textModalCallback = null;
+      document.getElementById("textModalBackdrop").classList.remove("open");
     }
 
     function formatPlayerLabel(p) {
@@ -2560,31 +2594,67 @@
         .replace(/"/g, "&quot;");
     }
 
+    // Listeners modal de texto (perfil / equipo)
+    document.getElementById("textModalCancelBtn").addEventListener("click", closeTextModal);
+    document.getElementById("textModalBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "textModalBackdrop") closeTextModal();
+    });
+    document.getElementById("textModalInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        document.getElementById("textModalSaveBtn").click();
+      } else if (e.key === "Escape") {
+        closeTextModal();
+      }
+    });
+    document.getElementById("textModalSaveBtn").addEventListener("click", () => {
+      const val = document.getElementById("textModalInput").value;
+      const cb = textModalCallback;
+      closeTextModal();
+      if (cb) cb(val);
+    });
+
     // Listeners de perfiles
     document.getElementById("profileSelect").addEventListener("change", (e) => {
       switchProfile(e.target.value);
     });
 
     document.getElementById("newProfileBtn").addEventListener("click", () => {
-      const name = prompt("Nombre del nuevo perfil (entrenador):", `Entrenador ${store.profiles.length + 1}`);
-      if (name === null) return;
-      const pr = createProfile(name.trim() || `Entrenador ${store.profiles.length + 1}`);
-      store.profiles.push(pr);
-      store.activeProfileId = pr.id;
-      pendingSub = null;
-      saveStore();
-      renderAll();
-      showToast(`Creado perfil: ${pr.name}`);
+      openTextModal({
+        title: "Nuevo perfil",
+        label: "Nombre del entrenador",
+        initialValue: `Entrenador ${store.profiles.length + 1}`,
+        placeholder: "Nombre del entrenador...",
+        maxLength: 28,
+        onSave: (rawName) => {
+          const pr = createProfile(rawName.trim() || `Entrenador ${store.profiles.length + 1}`);
+          store.profiles.push(pr);
+          store.activeProfileId = pr.id;
+          pendingSub = null;
+          saveStore();
+          renderAll();
+          showToast(`Creado perfil: ${pr.name}`);
+        }
+      });
     });
 
     document.getElementById("renameProfileBtn").addEventListener("click", () => {
       const pr = getActiveProfile();
-      const next = prompt("Nuevo nombre del perfil:", pr.name);
-      if (next === null || !next.trim()) return;
-      pr.name = next.trim().slice(0, 28);
-      saveStore();
-      renderAll();
-      showToast("Nombre del perfil actualizado");
+      openTextModal({
+        title: "Renombrar perfil",
+        label: "Nombre del entrenador",
+        initialValue: pr.name,
+        placeholder: "Nombre del entrenador...",
+        maxLength: 28,
+        onSave: (rawName) => {
+          const next = rawName.trim().slice(0, 28);
+          if (!next) return;
+          pr.name = next;
+          saveStore();
+          renderAll();
+          showToast("Nombre del perfil actualizado");
+        }
+      });
     });
 
     document.getElementById("deleteProfileBtn").addEventListener("click", () => {
@@ -2613,25 +2683,41 @@
 
     document.getElementById("newTeamBtn").addEventListener("click", () => {
       const profile = getActiveProfile();
-      const name = prompt("Nombre del nuevo equipo:", `Equipo ${profile.teams.length + 1}`);
-      if (name === null) return;
-      const t = createTeam(name.trim() || `Equipo ${profile.teams.length + 1}`);
-      profile.teams.push(t);
-      profile.activeTeamId = t.id;
-      pendingSub = null;
-      saveStore();
-      renderAll();
-      showToast(`Creado ${t.name}`);
+      openTextModal({
+        title: "Nuevo equipo",
+        label: "Nombre del equipo",
+        initialValue: `Equipo ${profile.teams.length + 1}`,
+        placeholder: "Nombre del equipo...",
+        maxLength: 28,
+        onSave: (rawName) => {
+          const t = createTeam(rawName.trim() || `Equipo ${profile.teams.length + 1}`);
+          profile.teams.push(t);
+          profile.activeTeamId = t.id;
+          pendingSub = null;
+          saveStore();
+          renderAll();
+          showToast(`Creado ${t.name}`);
+        }
+      });
     });
 
     document.getElementById("renameTeamBtn").addEventListener("click", () => {
       const team = getActiveTeam();
-      const next = prompt("Nuevo nombre del equipo:", team.name);
-      if (next === null || !next.trim()) return;
-      team.name = next.trim().slice(0, 28);
-      saveStore();
-      renderAll();
-      showToast("Nombre del equipo actualizado");
+      openTextModal({
+        title: "Renombrar equipo",
+        label: "Nombre del equipo",
+        initialValue: team.name,
+        placeholder: "Nombre del equipo...",
+        maxLength: 28,
+        onSave: (rawName) => {
+          const next = rawName.trim().slice(0, 28);
+          if (!next) return;
+          team.name = next;
+          saveStore();
+          renderAll();
+          showToast("Nombre del equipo actualizado");
+        }
+      });
     });
 
     document.getElementById("duplicateTeamBtn").addEventListener("click", () => {
