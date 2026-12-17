@@ -573,6 +573,7 @@
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface);
+      -webkit-overflow-scrolling: touch;
     }
 
     table.matrix {
@@ -1071,6 +1072,111 @@
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
+    }
+
+    /* Adaptación específica al girar el móvil a horizontal (apaisado) */
+    @media (orientation: landscape) and (max-height: 540px) {
+      :root {
+        --nav-h: 50px;
+        --radius: 12px;
+      }
+
+      body {
+        padding-bottom: calc(var(--nav-h) + 12px);
+      }
+
+      .app-header {
+        padding: 6px 12px;
+      }
+
+      .brand-title {
+        font-size: 14px;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+
+      .conv-pill {
+        padding: 4px 9px;
+        font-size: 11px;
+      }
+
+      .main {
+        padding: 8px 10px 0;
+        max-width: 100%;
+      }
+
+      .card {
+        padding: 10px;
+        margin-bottom: 8px;
+      }
+
+      .banner {
+        padding: 7px 10px;
+        margin-bottom: 8px;
+        font-size: 12px;
+      }
+
+      .match-meta-grid {
+        grid-template-columns: 1.7fr 1fr 1fr;
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+
+      .field-box {
+        padding: 5px 8px;
+      }
+
+      .field-input {
+        padding: 5px 8px;
+        font-size: 13px;
+      }
+
+      .score-input {
+        font-size: 14.5px;
+      }
+
+      .btn {
+        min-height: 36px;
+        padding: 6px 10px;
+        font-size: 12.5px;
+      }
+
+      .actions-row {
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+
+      .blocks-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+
+      table.matrix {
+        min-width: 720px;
+      }
+
+      table.matrix th.col-player,
+      table.matrix td.col-player {
+        min-width: 168px;
+        max-width: 210px;
+      }
+
+      .slot-btn {
+        width: 46px;
+        height: 38px;
+      }
+
+      .nav-btn {
+        flex-direction: row;
+        gap: 6px;
+        font-size: 11.5px;
+      }
+
+      .nav-ico {
+        font-size: 14px;
+      }
     }
   </style>
 </head>
