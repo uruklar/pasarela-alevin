@@ -237,7 +237,7 @@
       margin-bottom: 12px;
     }
 
-    /* Marcador y rival en Matriz */
+    /* Marcador y rival en Partido */
     .match-meta-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -915,7 +915,7 @@
       color: #fde68a;
     }
 
-    /* Histórico */
+    /* Historial */
     .h-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -1197,7 +1197,7 @@
       <div class="card">
         <div class="card-title">Perfil de entrenador</div>
         <div class="card-sub">
-          Cada perfil mantiene aislados sus propios equipos, plantillas, partidos en curso e históricos.
+          Cada perfil mantiene aislados sus propios equipos, plantillas, partidos en curso e historiales.
         </div>
         <div class="switcher-row">
           <select id="profileSelect" class="entity-select" aria-label="Seleccionar perfil"></select>
@@ -1212,7 +1212,7 @@
       <div class="card">
         <div class="card-title">Equipos del perfil</div>
         <div class="card-sub">
-          Cambia entre equipos dentro de tu perfil sin perder plantilla, números, bloques, partido ni histórico.
+          Cambia entre equipos dentro de tu perfil sin perder plantilla, números, bloques, partido ni historial.
         </div>
         <div class="switcher-row">
           <select id="teamSelect" class="entity-select" aria-label="Seleccionar equipo"></select>
@@ -1278,7 +1278,7 @@
       </div>
     </section>
 
-    <!-- PESTAÑA 2: MATRIZ, MARCADOR Y FINAL DE PARTIDO -->
+    <!-- PESTAÑA 2: PARTIDO (MATRIZ, MARCADOR Y FINAL DE PARTIDO) -->
     <section id="view-matrix" class="view">
       <div id="matrixBanner" class="banner"></div>
       <div id="subModeBanner" class="banner sub-mode" style="display:none;">
@@ -1352,7 +1352,7 @@
       <div id="lineupsContainer"></div>
     </section>
 
-    <!-- PESTAÑA 4: HISTÓRICO DE PARTIDOS -->
+    <!-- PESTAÑA 4: HISTORIAL DE PARTIDOS -->
     <section id="view-history" class="view">
       <div id="historyBanner" class="banner"></div>
       <div id="historyContainer"></div>
@@ -1422,7 +1422,7 @@
 
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
         <button id="finishCancelBtn" type="button" class="btn btn-sm">Cancelar</button>
-        <button id="finishConfirmBtn" type="button" class="btn btn-success btn-sm">Guardar en histórico</button>
+        <button id="finishConfirmBtn" type="button" class="btn btn-success btn-sm">Guardar en historial</button>
       </div>
     </div>
   </div>
@@ -1443,7 +1443,7 @@
     </button>
     <button id="nav-matrix" type="button" class="nav-btn" data-tab="matrix">
       <span class="nav-ico">📋</span>
-      <span>Matriz</span>
+      <span>Partido</span>
     </button>
     <button id="nav-lineups" type="button" class="nav-btn" data-tab="lineups">
       <span class="nav-ico">🏀</span>
@@ -1451,7 +1451,7 @@
     </button>
     <button id="nav-history" type="button" class="nav-btn" data-tab="history">
       <span class="nav-ico">📚</span>
-      <span>Histórico</span>
+      <span>Historial</span>
     </button>
   </nav>
 
@@ -2661,14 +2661,14 @@
       store.tab = "history";
       saveStore();
       renderAll();
-      showToast(`Partido vs ${rival} guardado en Histórico`);
+      showToast(`Partido vs ${rival} guardado en Historial`);
     }
 
     function loadHistoryEntryIntoCurrent(entryId) {
       const team = getActiveTeam();
       const entry = (team.history || []).find(x => x.id === entryId);
       if (!entry) return;
-      if (!confirm(`¿Cargar la configuración de cuartos vs "${entry.rival}" en la Matriz actual para prepararla o compararla?`)) return;
+      if (!confirm(`¿Cargar la configuración de cuartos vs "${entry.rival}" en Partido para prepararla o compararla?`)) return;
 
       team.rival = entry.rival || "";
       team.scoreTeam = "";
@@ -2684,7 +2684,7 @@
 
     function deleteHistoryEntry(entryId) {
       const team = getActiveTeam();
-      if (!confirm("¿Borrar este partido del histórico?")) return;
+      if (!confirm("¿Borrar este partido del historial?")) return;
       team.history = (team.history || []).filter(x => x.id !== entryId);
       saveStore();
       renderAll();
@@ -2708,7 +2708,7 @@
 
       container.innerHTML = "";
       if (!list.length) {
-        container.innerHTML = `<div class="card"><div class="card-sub" style="margin:0;">Aún no hay partidos guardados en este equipo. Cuando termines un partido en <strong>Matriz</strong>, pulsa <strong>Finalizar y guardar</strong> para registrar rival, puntos y lectura para la vuelta.</div></div>`;
+        container.innerHTML = `<div class="card"><div class="card-sub" style="margin:0;">Aún no hay partidos guardados en este equipo. Cuando termines un partido en <strong>Partido</strong>, pulsa <strong>Finalizar y guardar</strong> para registrar rival, puntos y lectura para la vuelta.</div></div>`;
         return;
       }
 
@@ -2783,7 +2783,7 @@
         const loadBtn = document.createElement("button");
         loadBtn.type = "button";
         loadBtn.className = "btn btn-sm btn-primary";
-        loadBtn.textContent = "Cargar rotación en Matriz";
+        loadBtn.textContent = "Cargar rotación en Partido";
         loadBtn.addEventListener("click", () => loadHistoryEntryIntoCurrent(m.id));
 
         const delBtn = document.createElement("button");
@@ -2878,7 +2878,7 @@
         return;
       }
       const pr = getActiveProfile();
-      if (!confirm(`¿Borrar el perfil "${pr.name}" y todos sus equipos e históricos?`)) return;
+      if (!confirm(`¿Borrar el perfil "${pr.name}" y todos sus equipos e historiales?`)) return;
       store.profiles = store.profiles.filter(x => x.id !== pr.id);
       store.activeProfileId = store.profiles[0].id;
       editingBlocks = { A: false, B: false, C: false };
@@ -2962,7 +2962,7 @@
         return;
       }
       const team = getActiveTeam();
-      if (!confirm(`¿Eliminar el equipo "${team.name}" y su planificación/histórico guardado?`)) return;
+      if (!confirm(`¿Eliminar el equipo "${team.name}" y su planificación/historial guardado?`)) return;
       profile.teams = profile.teams.filter(t => t.id !== team.id);
       profile.activeTeamId = profile.teams[0].id;
       editingBlocks = { A: false, B: false, C: false };
@@ -3083,7 +3083,7 @@
 
     document.getElementById("clearMatchBtn").addEventListener("click", () => {
       const team = getActiveTeam();
-      if (!confirm(`¿Limpiar todos los cuartos, puntos y lesiones de este partido en "${team.name}" sin guardar en el histórico?`)) return;
+      if (!confirm(`¿Limpiar todos los cuartos, puntos y lesiones de este partido en "${team.name}" sin guardar en el historial?`)) return;
       team.rival = "";
       team.scoreTeam = "";
       team.scoreRival = "";
