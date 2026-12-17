@@ -1353,26 +1353,17 @@
 
   <script>
     const STORAGE_KEY = "pasarela_alevin_cm_profiles_v1";
-    const DEFAULT_BLOCK_NAMES = { A: "Bloque A", B: "Bloque B", C: "Bloque C" };
+    const DEFAULT_PROFILE_NAME = "entrenador ejemplo";
+    const DEFAULT_TEAM_NAME = "equipo ejemplo";
+    const DEFAULT_BLOCK_NAMES = { A: "ejemplo A", B: "ejemplo B", C: "ejemplo C" };
 
     const DEFAULT_PLAYERS = [
-      { id: "p1", num: "4", name: "Jugador 1", conv: true, block: "A" },
-      { id: "p2", num: "5", name: "Jugador 2", conv: true, block: "A" },
-      { id: "p3", num: "6", name: "Jugador 3", conv: true, block: "A" },
-      { id: "p4", num: "7", name: "Jugador 4", conv: true, block: "B" },
-      { id: "p5", num: "8", name: "Jugador 5", conv: true, block: "B" },
-      { id: "p6", num: "9", name: "Jugador 6", conv: true, block: "B" },
-      { id: "p7", num: "10", name: "Jugador 7", conv: true, block: "B" },
-      { id: "p8", num: "11", name: "Jugador 8", conv: true, block: "C" },
-      { id: "p9", num: "12", name: "Jugador 9", conv: true, block: "C" },
-      { id: "p10", num: "13", name: "Jugador 10", conv: true, block: "C" },
-      { id: "p11", num: "14", name: "Jugador 11", conv: false, block: "B" },
-      { id: "p12", num: "15", name: "Jugador 12", conv: false, block: "C" }
+      { id: "p1", num: "1", name: "ejemplo", conv: true, block: "A" }
     ];
 
     function getBlockLabel(team, code) {
       const custom = team && team.blockNames && String(team.blockNames[code] || "").trim();
-      return custom || DEFAULT_BLOCK_NAMES[code] || ("Bloque " + code);
+      return custom || DEFAULT_BLOCK_NAMES[code] || ("ejemplo " + code);
     }
 
     function emptyGrid() {
@@ -1395,14 +1386,14 @@
         num: p.num !== undefined && p.num !== null ? String(p.num).replace(/^#/, "").slice(0, 3) : String(idx + 1),
         name: String(p.name || ("Jugador " + (idx + 1))).slice(0, 24),
         conv: Boolean(p.conv),
-        block: ["A", "B", "C"].includes(p.block) ? p.block : "B"
+        block: ["A", "B", "C"].includes(p.block) ? p.block : "A"
       }));
     }
 
-    function createTeam(name = "Equipo 1", sourcePlayers = null) {
+    function createTeam(name = DEFAULT_TEAM_NAME, sourcePlayers = null) {
       return {
         id: "team_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        name: String(name || "Equipo").slice(0, 28),
+        name: String(name || DEFAULT_TEAM_NAME).slice(0, 28),
         blockNames: { ...DEFAULT_BLOCK_NAMES },
         players: clonePlayers(sourcePlayers || DEFAULT_PLAYERS),
         rival: "",
@@ -1416,7 +1407,7 @@
 
     function normalizeTeams(rawTeams) {
       if (!Array.isArray(rawTeams) || !rawTeams.length) {
-        return [createTeam("Alevín A")];
+        return [createTeam(DEFAULT_TEAM_NAME)];
       }
       return rawTeams.map((t, idx) => ({
         id: t.id || ("team_" + idx + "_" + Math.random().toString(36).slice(2, 5)),
@@ -1447,19 +1438,19 @@
       }));
     }
 
-    function createProfile(name = "Entrenador 1", sourceTeams = null, preferredActiveTeamId = null) {
+    function createProfile(name = DEFAULT_PROFILE_NAME, sourceTeams = null, preferredActiveTeamId = null) {
       const teams = normalizeTeams(sourceTeams);
       const activeTeamId = teams.some(t => t.id === preferredActiveTeamId) ? preferredActiveTeamId : teams[0].id;
       return {
         id: "prof_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        name: String(name || "Entrenador").slice(0, 28),
+        name: String(name || DEFAULT_PROFILE_NAME).slice(0, 28),
         activeTeamId,
         teams
       };
     }
 
     function createDefaultStore() {
-      const p1 = createProfile("Entrenador 1");
+      const p1 = createProfile(DEFAULT_PROFILE_NAME);
       return {
         tab: "squad",
         activeProfileId: p1.id,
@@ -1488,7 +1479,7 @@
     function getActiveTeam() {
       const profile = getActiveProfile();
       if (!Array.isArray(profile.teams) || !profile.teams.length) {
-        profile.teams = [createTeam("Alevín A")];
+        profile.teams = [createTeam(DEFAULT_TEAM_NAME)];
       }
       const found = profile.teams.find(t => t.id === profile.activeTeamId);
       if (found) return found;
@@ -1507,7 +1498,7 @@
                 pr.teams,
                 pr.activeTeamId
               ))
-            : [createProfile("Entrenador 1")];
+            : [createProfile(DEFAULT_PROFILE_NAME)];
           const activeProfileId = profiles.some(p => p.id === parsed.activeProfileId)
             ? parsed.activeProfileId
             : profiles[0].id;
@@ -1522,7 +1513,7 @@
         if (legacyRaw) {
           const legacy = JSON.parse(legacyRaw);
           const migratedProfile = createProfile(
-            "Entrenador 1",
+            DEFAULT_PROFILE_NAME,
             legacy.teams,
             legacy.activeTeamId
           );
@@ -1738,7 +1729,7 @@
 
     function syncAddPlayerBlockSelect(team) {
       const sel = document.getElementById("newPlayerBlock");
-      const currentVal = ["A", "B", "C"].includes(sel.value) ? sel.value : "B";
+      const currentVal = ["A", "B", "C"].includes(sel.value) ? sel.value : "A";
       sel.innerHTML = "";
       ["A", "B", "C"].forEach(b => {
         const opt = document.createElement("option");
@@ -1882,8 +1873,8 @@
         delBtn.textContent = "✕";
         delBtn.title = "Eliminar jugador";
         delBtn.addEventListener("click", () => {
-          if (team.players.length <= 9) {
-            showToast("Mantén al menos 9 jugadores en plantilla");
+          if (team.players.length <= 1) {
+            showToast("Debe quedar al menos 1 jugador en plantilla");
             return;
           }
           team.players = team.players.filter(x => x.id !== p.id);
@@ -2948,7 +2939,7 @@
         num,
         name,
         conv: convCount < 12,
-        block: ["A", "B", "C"].includes(blkSel.value) ? blkSel.value : "B"
+        block: ["A", "B", "C"].includes(blkSel.value) ? blkSel.value : "A"
       });
       nameInp.value = "";
       numInp.value = "";
