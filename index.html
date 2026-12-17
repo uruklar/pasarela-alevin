@@ -687,6 +687,14 @@
       padding: 0;
     }
 
+    .slot-btn.is-foul5 {
+      background: rgba(245, 158, 11, 0.24);
+      border: 2px solid #f59e0b;
+      color: #fde68a;
+      font-size: 16px;
+      font-weight: 900;
+    }
+
     .inj-cross {
       width: 24px;
       height: 24px;
@@ -731,7 +739,7 @@
       color: #fca5a5;
     }
 
-    /* Popover lesión */
+    /* Popover salida (lesión / 5 faltas) */
     .popover-backdrop {
       position: fixed;
       inset: 0;
@@ -746,7 +754,7 @@
     .injury-popover {
       position: fixed;
       z-index: 70;
-      width: 268px;
+      width: 276px;
       max-width: calc(100vw - 24px);
       background: var(--surface-3);
       border: 1px solid var(--border-strong);
@@ -799,6 +807,21 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .foul5-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.25);
+      border: 1.5px solid #f59e0b;
+      color: #fde68a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
       flex-shrink: 0;
     }
 
@@ -872,7 +895,7 @@
       padding-top: 8px;
       border-top: 1px solid var(--border);
       font-size: 12px;
-      color: #fca5a5;
+      color: #fde68a;
     }
 
     /* Histórico */
@@ -1168,7 +1191,7 @@
       <div class="card" style="padding: 10px;">
         <div class="card-title">Matriz de cuartos (P1–P6)</div>
         <div class="card-sub">
-          Toca para alternar <strong>J / ·</strong> · <strong>Mantén pulsado (~0,5 s)</strong> en P1–P5 para marcar <strong>lesión</strong> e iluminar sustitutos con menos cuartos jugados.
+          Toca para alternar <strong>J / ·</strong> · <strong>Mantén pulsado (~0,5 s)</strong> en P1–P5 para marcar <strong>lesión</strong> o <strong>5 faltas</strong> (<strong>5</strong>) e iluminar sustitutos con menos cuartos jugados.
         </div>
 
         <div class="matrix-wrap">
@@ -1194,7 +1217,7 @@
       </div>
 
       <div id="injuryLogCard" class="card" style="display:none;">
-        <div class="card-title">Lesiones y sustituciones registradas</div>
+        <div class="card-title">Salidas por lesión / 5 faltas y sustituciones</div>
         <div id="injuryLogList"></div>
       </div>
     </section>
@@ -1280,7 +1303,7 @@
     </div>
   </div>
 
-  <!-- Desplegable de lesión -->
+  <!-- Desplegable de lesión / 5 faltas -->
   <div id="popoverBackdrop" class="popover-backdrop"></div>
   <div id="injuryPopover" class="injury-popover" role="dialog" aria-modal="true">
     <button id="popCloseBtn" type="button" class="pop-close" aria-label="Cerrar">✕</button>
@@ -1392,7 +1415,10 @@
         scoreTeam: t.scoreTeam !== undefined ? String(t.scoreTeam) : "",
         scoreRival: t.scoreRival !== undefined ? String(t.scoreRival) : "",
         grid: cloneGrid(t.grid),
-        injuries: Array.isArray(t.injuries) ? t.injuries : [],
+        injuries: Array.isArray(t.injuries) ? t.injuries.map(x => ({
+          ...x,
+          reason: x.reason === "foul5" ? "foul5" : "injury"
+        })) : [],
         history: Array.isArray(t.history) ? t.history : []
       }));
     }
@@ -1529,6 +1555,10 @@
       return `<svg class="inj-cross" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M9.5 4h5v5.5H20v5h-5.5V20h-5v-5.5H4v-5h5.5V4z" fill="#dc2626"/>
       </svg>`;
+    }
+
+    function reasonLabel(reason) {
+      return reason === "foul5" ? "5 faltas" : "lesión";
     }
 
     function getConvPlayers() {
@@ -1881,11 +1911,12 @@
         const injP = getPlayerById(pendingSub.injuredId);
         const list = getEligibleSubstitutes(pendingSub.period, pendingSub.injuredId);
         eligibleSet = new Set(list);
+        const rTxt = reasonLabel(pendingSub.reason);
         subBanner.style.display = "flex";
         if (list.length > 0) {
-          subText.innerHTML = `Lesión de <strong>${escapeHtml(injP ? formatPlayerLabel(injP) : "")}</strong> en <strong>P${pendingSub.period + 1}</strong>. Toca un jugador <strong>iluminado</strong> en esa columna (menos cuartos jugados) para que entre.`;
+          subText.innerHTML = `Salida por <strong>${escapeHtml(rTxt)}</strong> de <strong>${escapeHtml(injP ? formatPlayerLabel(injP) : "")}</strong> en <strong>P${pendingSub.period + 1}</strong>. Toca un jugador <strong>iluminado</strong> en esa columna (menos cuartos jugados) para que entre.`;
         } else {
-          subText.innerHTML = `Lesión de <strong>${escapeHtml(injP ? formatPlayerLabel(injP) : "")}</strong> en <strong>P${pendingSub.period + 1}</strong>. No hay sustitutos disponibles en esa columna.`;
+          subText.innerHTML = `Salida por <strong>${escapeHtml(rTxt)}</strong> de <strong>${escapeHtml(injP ? formatPlayerLabel(injP) : "")}</strong> en <strong>P${pendingSub.period + 1}</strong>. No hay sustitutos disponibles en esa columna.`;
         }
       } else {
         subBanner.style.display = "none";
@@ -1917,10 +1948,16 @@
 
           const inQ = (team.grid[q] || []).includes(p.id);
           const injObj = getInjuryAt(p.id, q);
+          const isFoul5 = injObj && injObj.reason === "foul5";
+          const isInjury = injObj && !isFoul5;
 
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "slot-btn" + (q === 5 ? " p6" : "") + (inQ ? " is-in" : "") + (injObj ? " is-inj" : "");
+          btn.className = "slot-btn"
+            + (q === 5 ? " p6" : "")
+            + (inQ ? " is-in" : "")
+            + (isInjury ? " is-inj" : "")
+            + (isFoul5 ? " is-foul5" : "");
 
           if (pendingSub && pendingSub.period === q) {
             if (eligibleSet && eligibleSet.has(p.id)) {
@@ -1930,9 +1967,12 @@
             }
           }
 
-          if (injObj) {
+          if (isInjury) {
             btn.innerHTML = crossSvgHtml(24);
             btn.title = "Lesionado en este cuarto";
+          } else if (isFoul5) {
+            btn.textContent = "5";
+            btn.title = "Eliminado por 5 faltas en este cuarto";
           } else {
             btn.textContent = inQ ? "J" : "·";
           }
@@ -2068,11 +2108,12 @@
 
       if (existing) {
         const subP = existing.subId ? getPlayerById(existing.subId) : null;
+        const rTxt = reasonLabel(existing.reason);
         actions.innerHTML = `
           <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">
-            Lesión marcada en P${period + 1}${subP ? ` · Sustituido por <strong>${escapeHtml(formatPlayerLabel(subP))}</strong>` : ""}.
+            Salida por <strong>${escapeHtml(rTxt)}</strong> en P${period + 1}${subP ? ` · Sustituido por <strong>${escapeHtml(formatPlayerLabel(subP))}</strong>` : ""}.
           </div>
-          <button id="popRemoveInjBtn" type="button" class="btn btn-warn btn-sm" style="width:100%;">Quitar lesión de este cuarto</button>
+          <button id="popRemoveInjBtn" type="button" class="btn btn-warn btn-sm" style="width:100%;">Quitar marca de este cuarto</button>
         `;
         document.getElementById("popRemoveInjBtn").addEventListener("click", () => {
           removeInjury(playerId, period);
@@ -2084,25 +2125,36 @@
             <input id="popOutRest" type="checkbox" checked />
             <span>No puede volver a jugar el resto del partido</span>
           </label>
-          <button id="popMarkInjBtn" type="button" class="btn btn-danger btn-sm" style="width:100%;">
-            <span class="white-cross-badge">${crossSvgHtml(15)}</span>
-            <span>Marcar lesión y elegir sustituto</span>
-          </button>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <button id="popMarkInjBtn" type="button" class="btn btn-danger btn-sm" style="width:100%;justify-content:flex-start;">
+              <span class="white-cross-badge">${crossSvgHtml(15)}</span>
+              <span>Lesión y elegir sustituto</span>
+            </button>
+            <button id="popMarkFoul5Btn" type="button" class="btn btn-warn btn-sm" style="width:100%;justify-content:flex-start;">
+              <span class="foul5-badge">5</span>
+              <span>5 faltas y elegir sustituto</span>
+            </button>
+          </div>
         `;
         document.getElementById("popMarkInjBtn").addEventListener("click", () => {
           const outRest = document.getElementById("popOutRest").checked;
-          startInjurySelection(playerId, period, outRest);
+          startInjurySelection(playerId, period, outRest, "injury");
+          closePopover();
+        });
+        document.getElementById("popMarkFoul5Btn").addEventListener("click", () => {
+          const outRest = document.getElementById("popOutRest").checked;
+          startInjurySelection(playerId, period, outRest, "foul5");
           closePopover();
         });
       }
 
       const rect = anchorEl.getBoundingClientRect();
-      const popWidth = 268;
+      const popWidth = 276;
       let left = rect.left + rect.width / 2 - popWidth / 2;
       left = Math.max(12, Math.min(window.innerWidth - popWidth - 12, left));
       let top = rect.bottom + 8;
-      if (top + 170 > window.innerHeight - 76) {
-        top = Math.max(12, rect.top - 165);
+      if (top + 195 > window.innerHeight - 76) {
+        top = Math.max(12, rect.top - 190);
       }
 
       pop.style.left = left + "px";
@@ -2116,7 +2168,7 @@
       document.getElementById("injuryPopover").classList.remove("open");
     }
 
-    function startInjurySelection(injuredId, period, outRestOfMatch) {
+    function startInjurySelection(injuredId, period, outRestOfMatch, reason = "injury") {
       const team = getActiveTeam();
       if (!(team.grid[period] || []).includes(injuredId)) {
         if ((team.grid[period] || []).length < 5) {
@@ -2130,7 +2182,8 @@
         period,
         injuredId,
         subId: null,
-        outRestOfMatch
+        outRestOfMatch,
+        reason: reason === "foul5" ? "foul5" : "injury"
       };
       if (existingIdx >= 0) {
         team.injuries[existingIdx] = record;
@@ -2138,13 +2191,13 @@
         team.injuries.push(record);
       }
 
-      pendingSub = { period, injuredId, outRestOfMatch };
+      pendingSub = { period, injuredId, outRestOfMatch, reason: record.reason };
       saveStore();
       renderAll();
 
       const elig = getEligibleSubstitutes(period, injuredId);
       if (!elig.length) {
-        showToast("Lesión marcada. No hay sustituto elegible en este cuarto");
+        showToast(`${record.reason === "foul5" ? "5 faltas marcadas" : "Lesión marcada"}. No hay sustituto elegible en este cuarto`);
       } else {
         showToast("Toca un jugador iluminado en esa columna");
       }
@@ -2179,7 +2232,7 @@
       }
       saveStore();
       renderAll();
-      showToast("Lesión eliminada");
+      showToast("Marca eliminada");
     }
 
     function renderInjuryLog(team) {
@@ -2194,11 +2247,12 @@
       team.injuries.forEach(item => {
         const injP = getPlayerById(item.injuredId);
         const subP = item.subId ? getPlayerById(item.subId) : null;
+        const rTxt = reasonLabel(item.reason);
         const row = document.createElement("div");
         row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px;";
         row.innerHTML = `
           <div>
-            <strong>P${item.period + 1}</strong> · ${escapeHtml(injP ? formatPlayerLabel(injP) : "?")}
+            <strong>P${item.period + 1}</strong> · ${escapeHtml(injP ? formatPlayerLabel(injP) : "?")} (${escapeHtml(rTxt)})
             ${subP ? `→ entra <strong>${escapeHtml(formatPlayerLabel(subP))}</strong>` : "(sin sustituto)"}
             ${item.outRestOfMatch ? "· <em>Baja resto</em>" : ""}
           </div>
@@ -2385,7 +2439,8 @@
           notes.innerHTML = qInj.map(x => {
             const injP = getPlayerById(x.injuredId);
             const subP = x.subId ? getPlayerById(x.subId) : null;
-            return `Lesión de <strong>${escapeHtml(injP ? formatPlayerLabel(injP) : "?")}</strong>${subP ? ` → entra <strong>${escapeHtml(formatPlayerLabel(subP))}</strong>` : ""}`;
+            const rTxt = reasonLabel(x.reason);
+            return `Salida por <strong>${escapeHtml(rTxt)}</strong> de <strong>${escapeHtml(injP ? formatPlayerLabel(injP) : "?")}</strong>${subP ? ` → entra <strong>${escapeHtml(formatPlayerLabel(subP))}</strong>` : ""}`;
           }).join(" · ");
           card.appendChild(notes);
         }
