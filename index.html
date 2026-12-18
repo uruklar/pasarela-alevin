@@ -199,6 +199,11 @@
       transform: scale(0.98);
     }
 
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
     .btn-primary {
       background: #0284c7;
       border-color: #38bdf8;
@@ -242,7 +247,7 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     @media (min-width: 560px) {
@@ -282,6 +287,96 @@
       font-size: 16px;
       font-weight: 900;
       color: var(--accent);
+    }
+
+    /* Parciales en vivo S1-S6 */
+    .periods-score-bar {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      margin-bottom: 10px;
+    }
+
+    .periods-score-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .periods-score-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .periods-score-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    @media (min-width: 640px) {
+      .periods-score-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    .period-score-cell {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 5px 6px;
+      text-align: center;
+    }
+
+    .period-score-cell.p6 {
+      border-color: var(--p6-border);
+      background: rgba(168, 85, 247, 0.08);
+    }
+
+    .period-score-cell.win {
+      border-color: rgba(34, 197, 94, 0.55);
+    }
+
+    .period-score-cell.loss {
+      border-color: rgba(239, 68, 68, 0.55);
+    }
+
+    .period-score-lbl {
+      font-size: 10.5px;
+      font-weight: 900;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .period-score-inputs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    .period-score-inp {
+      width: 42px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 4px 2px;
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .period-score-sep {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 800;
     }
 
     /* Gestor de perfiles y equipos */
@@ -524,7 +619,8 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.68);
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
       z-index: 65;
       display: none;
       align-items: center;
@@ -536,14 +632,21 @@
     }
     .modal-box {
       width: 100%;
-      max-width: 420px;
+      max-width: 560px;
       background: var(--surface-3);
       border: 1px solid var(--border-strong);
       border-radius: 14px;
-      padding: 14px;
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.72);
-      max-height: 88vh;
+      padding: 16px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.78);
+      max-height: 90vh;
       overflow-y: auto;
+      overflow-x: hidden;
+    }
+    .confirm-msg {
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.45;
+      margin: 6px 0 14px;
     }
     .edit-field {
       margin-bottom: 10px;
@@ -565,6 +668,66 @@
       padding: 8px 10px;
       font-size: 14px;
       font-family: inherit;
+    }
+
+    /* Resumen de solo lectura en modal Finalizar */
+    .summary-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .summary-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .summary-rival {
+      font-size: 16px;
+      font-weight: 900;
+    }
+    .summary-score {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--accent);
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 4px 12px;
+    }
+    .summary-periods-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    @media (min-width: 500px) {
+      .summary-periods-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+    .summary-p-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 4px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .summary-p-chip.win {
+      border-color: rgba(34, 197, 94, 0.6);
+      color: #86efac;
+    }
+    .summary-p-chip.loss {
+      border-color: rgba(239, 68, 68, 0.6);
+      color: #fca5a5;
+    }
+    .summary-p-chip.draw {
+      color: #fde68a;
     }
 
     /* Matriz */
@@ -626,6 +789,20 @@
     table.matrix th.p6-col,
     table.matrix td.p6-col {
       background: var(--p6-bg);
+    }
+
+    table.matrix tbody tr.row-rule-violation > td {
+      background: rgba(239, 68, 68, 0.2);
+      border-bottom-color: rgba(248, 113, 113, 0.55);
+    }
+
+    table.matrix tbody tr.row-rule-violation > td.col-player {
+      background: #33171d;
+      box-shadow: inset 3px 0 0 #ef4444;
+    }
+
+    table.matrix tbody tr.row-rule-violation > td.p6-col {
+      background: rgba(239, 68, 68, 0.25);
     }
 
     .p-name {
@@ -978,6 +1155,39 @@
       white-space: pre-line;
     }
 
+    .h-periods-score-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    @media (min-width: 600px) {
+      .h-periods-score-row {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    .h-ps-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 6px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .h-ps-chip.win {
+      border-color: rgba(34, 197, 94, 0.55);
+      color: #86efac;
+    }
+    .h-ps-chip.loss {
+      border-color: rgba(239, 68, 68, 0.55);
+      color: #fca5a5;
+    }
+    .h-ps-chip.draw {
+      color: #fde68a;
+    }
+
     .h-periods-mini {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1121,7 +1331,11 @@
       .match-meta-grid {
         grid-template-columns: 1.7fr 1fr 1fr;
         gap: 6px;
-        margin-bottom: 8px;
+        margin-bottom: 6px;
+      }
+
+      .periods-score-grid {
+        grid-template-columns: repeat(6, 1fr);
       }
 
       .field-box {
@@ -1278,7 +1492,7 @@
       </div>
     </section>
 
-    <!-- PESTAÑA 2: PARTIDO (MATRIZ, MARCADOR Y FINAL DE PARTIDO) -->
+    <!-- PESTAÑA 2: PARTIDO (MATRIZ, MARCADOR, PARCIALES Y FINAL DE PARTIDO) -->
     <section id="view-matrix" class="view">
       <div id="matrixBanner" class="banner"></div>
       <div id="subModeBanner" class="banner sub-mode" style="display:none;">
@@ -1300,6 +1514,14 @@
             <label class="field-label" for="scoreRivalInput">PUNTOS RIVAL</label>
             <input id="scoreRivalInput" class="field-input score-input" type="number" inputmode="numeric" min="0" max="250" placeholder="0" />
           </div>
+        </div>
+
+        <div class="periods-score-bar">
+          <div class="periods-score-head">
+            <span class="periods-score-title">PARCIALES EN VIVO (PROPIO - RIVAL)</span>
+            <button id="syncScoreFromPeriodsBtn" type="button" class="btn btn-sm" style="min-height:28px;padding:3px 8px;font-size:11px;">Sumar a marcador</button>
+          </div>
+          <div id="periodsScoreGrid" class="periods-score-grid"></div>
         </div>
 
         <div class="actions-row" style="margin-bottom:0;">
@@ -1359,9 +1581,21 @@
     </section>
   </main>
 
+  <!-- Modal confirmación con estética de la app -->
+  <div id="confirmModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width:420px;">
+      <div id="confirmModalTitle" class="card-title" style="margin-bottom:6px;">Confirmar acción</div>
+      <div id="confirmModalMessage" class="confirm-msg">¿Estás seguro?</div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button id="confirmModalCancelBtn" type="button" class="btn btn-sm">Cancelar</button>
+        <button id="confirmModalOkBtn" type="button" class="btn btn-danger btn-sm">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal texto (perfil / equipo) -->
   <div id="textModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-box">
+    <div class="modal-box" style="max-width:420px;">
       <div id="textModalTitle" class="card-title" style="margin-bottom:10px;">Título</div>
       <div class="edit-field">
         <label id="textModalLabel" for="textModalInput">Nombre</label>
@@ -1376,7 +1610,7 @@
 
   <!-- Modal editar nombre y número -->
   <div id="editBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-box">
+    <div class="modal-box" style="max-width:420px;">
       <div class="card-title" style="margin-bottom:10px;">Editar jugador</div>
       <div class="edit-field">
         <label for="editNameInput">Nombre</label>
@@ -1393,35 +1627,31 @@
     </div>
   </div>
 
-  <!-- Modal finalizar y guardar partido con lectura para la vuelta -->
+  <!-- Modal revisar y guardar partido (solo lectura en datos registrados) -->
   <div id="finishBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
-      <div class="card-title" style="margin-bottom:4px;">Finalizar y guardar partido</div>
-      <div id="finishSummaryLine" class="card-sub">Rival · Marcador</div>
+      <div class="card-title" style="margin-bottom:2px;">Revisar y guardar partido</div>
+      <div id="finishSummaryLine" class="card-sub">Solo lectura de datos registrados · Añade tu lectura para la vuelta</div>
 
-      <div class="edit-field">
-        <label for="finishRivalInput">Rival</label>
-        <input id="finishRivalInput" type="text" maxlength="32" placeholder="Nombre del rival" />
-      </div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <div class="edit-field">
-          <label for="finishScoreTeam">Puntos propio</label>
-          <input id="finishScoreTeam" type="number" inputmode="numeric" min="0" max="250" />
+      <div class="summary-box">
+        <div class="summary-top">
+          <div>
+            <div style="font-size:11px;color:var(--muted);font-weight:800;">RIVAL</div>
+            <div id="summaryRival" class="summary-rival">—</div>
+          </div>
+          <div id="summaryScore" class="summary-score">0 - 0</div>
         </div>
-        <div class="edit-field">
-          <label for="finishScoreRival">Puntos rival</label>
-          <input id="finishScoreRival" type="number" inputmode="numeric" min="0" max="250" />
-        </div>
+        <div id="summaryPeriodsMeta" style="font-size:11.5px;color:var(--muted);font-weight:700;margin-bottom:6px;">Parciales por sexto</div>
+        <div id="finishSummaryPeriodsGrid" class="summary-periods-grid"></div>
       </div>
 
       <div class="edit-field">
-        <label for="finishNotesInput">Lectura / Claves para la vuelta</label>
+        <label for="finishNotesInput">Lectura / Claves para la vuelta (opcional)</label>
         <textarea id="finishNotesInput" rows="4" maxlength="500" placeholder="Ej. Cómo funcionaron los grupos en P1–P5, presión rival, rebote, ajustes de quintetos para la vuelta..."></textarea>
       </div>
 
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
-        <button id="finishCancelBtn" type="button" class="btn btn-sm">Cancelar</button>
+        <button id="finishCancelBtn" type="button" class="btn btn-sm">Volver atrás</button>
         <button id="finishConfirmBtn" type="button" class="btn btn-success btn-sm">Guardar en historial</button>
       </div>
     </div>
@@ -1486,6 +1716,23 @@
       return clean;
     }
 
+    function emptyPeriodsScore() {
+      return Array.from({ length: 6 }, () => ({ team: "", rival: "" }));
+    }
+
+    function normalizePeriodsScore(raw) {
+      const base = emptyPeriodsScore();
+      if (!Array.isArray(raw)) return base;
+      for (let i = 0; i < 6; i++) {
+        const item = raw[i] || {};
+        base[i] = {
+          team: item.team !== undefined && item.team !== null ? String(item.team) : "",
+          rival: item.rival !== undefined && item.rival !== null ? String(item.rival) : ""
+        };
+      }
+      return base;
+    }
+
     function clonePlayers(list) {
       return (list || []).map((p, idx) => ({
         id: "p_" + idx + "_" + Math.random().toString(36).slice(2, 7),
@@ -1505,6 +1752,7 @@
         rival: "",
         scoreTeam: "",
         scoreRival: "",
+        periodsScore: emptyPeriodsScore(),
         grid: emptyGrid(),
         injuries: [],
         history: []
@@ -1535,6 +1783,7 @@
         rival: t.rival !== undefined ? String(t.rival) : "",
         scoreTeam: t.scoreTeam !== undefined ? String(t.scoreTeam) : "",
         scoreRival: t.scoreRival !== undefined ? String(t.scoreRival) : "",
+        periodsScore: normalizePeriodsScore(t.periodsScore),
         grid: cloneGrid(t.grid),
         injuries: Array.isArray(t.injuries) ? t.injuries.map(x => ({
           ...x,
@@ -1568,6 +1817,7 @@
     let pendingSub = null;
     let editingPlayerId = null;
     let textModalCallback = null;
+    let confirmModalCallback = null;
     let editingBlocks = { A: false, B: false, C: false };
     let longPressTimer = null;
     let longPressTriggered = false;
@@ -1650,6 +1900,22 @@
       showToast._timer = setTimeout(() => t.classList.remove("show"), 2200);
     }
 
+    function openConfirmModal({ title, message, confirmText = "Confirmar", variant = "danger", onConfirm }) {
+      confirmModalCallback = onConfirm;
+      document.getElementById("confirmModalTitle").textContent = title || "Confirmar acción";
+      document.getElementById("confirmModalMessage").textContent = message || "¿Estás seguro?";
+      const okBtn = document.getElementById("confirmModalOkBtn");
+      okBtn.textContent = confirmText;
+      okBtn.className = "btn btn-sm " + (variant === "primary" ? "btn-primary" : variant === "success" ? "btn-success" : "btn-danger");
+      document.getElementById("confirmModalBackdrop").classList.add("open");
+      okBtn.focus();
+    }
+
+    function closeConfirmModal() {
+      confirmModalCallback = null;
+      document.getElementById("confirmModalBackdrop").classList.remove("open");
+    }
+
     function openTextModal({ title, label, initialValue, placeholder, maxLength, onSave }) {
       textModalCallback = onSave;
       document.getElementById("textModalTitle").textContent = title;
@@ -1681,6 +1947,121 @@
 
     function reasonLabel(reason) {
       return reason === "foul5" ? "5 faltas" : "lesión";
+    }
+
+    function sumPeriods(periods) {
+      let teamSum = 0;
+      let rivalSum = 0;
+      let hasAny = false;
+      (periods || []).forEach(p => {
+        if (p.team !== "" && p.team !== undefined) {
+          teamSum += Math.max(0, parseInt(p.team, 10) || 0);
+          hasAny = true;
+        }
+        if (p.rival !== "" && p.rival !== undefined) {
+          rivalSum += Math.max(0, parseInt(p.rival, 10) || 0);
+          hasAny = true;
+        }
+      });
+      return { teamSum, rivalSum, hasAny };
+    }
+
+    function syncScoreFromPeriods(team, silent = false) {
+      const { teamSum, rivalSum, hasAny } = sumPeriods(team.periodsScore);
+      if (!hasAny) {
+        if (!silent) showToast("Introduce algún parcial en S1–S6 primero");
+        return;
+      }
+      team.scoreTeam = String(teamSum);
+      team.scoreRival = String(rivalSum);
+      document.getElementById("scoreTeamInput").value = team.scoreTeam;
+      document.getElementById("scoreRivalInput").value = team.scoreRival;
+      saveStore();
+      if (!silent) showToast(`Marcador actualizado: ${teamSum} - ${rivalSum}`);
+    }
+
+    function renderPeriodsInputs(containerId, periodsArray, onChangeFn) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+      const ps = normalizePeriodsScore(periodsArray);
+
+      for (let i = 0; i < 6; i++) {
+        const item = ps[i];
+        const tVal = item.team === "" ? null : (parseInt(item.team, 10) || 0);
+        const rVal = item.rival === "" ? null : (parseInt(item.rival, 10) || 0);
+        let outcome = "";
+        if (tVal !== null && rVal !== null) {
+          if (tVal > rVal) outcome = " win";
+          else if (tVal < rVal) outcome = " loss";
+        }
+
+        const cell = document.createElement("div");
+        cell.className = "period-score-cell" + (i === 5 ? " p6" : "") + outcome;
+
+        const lbl = document.createElement("div");
+        lbl.className = "period-score-lbl";
+        lbl.textContent = `S${i + 1}`;
+
+        const row = document.createElement("div");
+        row.className = "period-score-inputs";
+
+        const inpTeam = document.createElement("input");
+        inpTeam.type = "number";
+        inpTeam.inputMode = "numeric";
+        inpTeam.min = "0";
+        inpTeam.max = "99";
+        inpTeam.className = "period-score-inp";
+        inpTeam.placeholder = "0";
+        inpTeam.value = item.team;
+        inpTeam.setAttribute("aria-label", `Sexto ${i + 1} puntos propio`);
+
+        const sep = document.createElement("span");
+        sep.className = "period-score-sep";
+        sep.textContent = "-";
+
+        const inpRival = document.createElement("input");
+        inpRival.type = "number";
+        inpRival.inputMode = "numeric";
+        inpRival.min = "0";
+        inpRival.max = "99";
+        inpRival.className = "period-score-inp";
+        inpRival.placeholder = "0";
+        inpRival.value = item.rival;
+        inpRival.setAttribute("aria-label", `Sexto ${i + 1} puntos rival`);
+
+        inpTeam.addEventListener("input", () => onChangeFn(i, inpTeam.value, inpRival.value));
+        inpRival.addEventListener("input", () => onChangeFn(i, inpTeam.value, inpRival.value));
+
+        row.appendChild(inpTeam);
+        row.appendChild(sep);
+        row.appendChild(inpRival);
+        cell.appendChild(lbl);
+        cell.appendChild(row);
+        container.appendChild(cell);
+      }
+    }
+
+    function renderSummaryPeriods(periods) {
+      const grid = document.getElementById("finishSummaryPeriodsGrid");
+      grid.innerHTML = "";
+      const ps = normalizePeriodsScore(periods);
+      let w = 0, l = 0, d = 0;
+
+      ps.forEach((it, idx) => {
+        const t = it.team === "" ? 0 : (parseInt(it.team, 10) || 0);
+        const r = it.rival === "" ? 0 : (parseInt(it.rival, 10) || 0);
+        let cls = "draw";
+        if (t > r) { cls = "win"; w++; }
+        else if (t < r) { cls = "loss"; l++; }
+        else d++;
+
+        const chip = document.createElement("div");
+        chip.className = "summary-p-chip " + cls;
+        chip.innerHTML = `<div style="font-size:10px;opacity:0.85;">S${idx + 1}</div><div>${t} - ${r}</div>`;
+        grid.appendChild(chip);
+      });
+
+      document.getElementById("summaryPeriodsMeta").textContent = `Parciales por sexto · Balance: ${w}V - ${l}D - ${d}E`;
     }
 
     function getConvPlayers() {
@@ -2024,6 +2405,19 @@
       document.getElementById("scoreTeamInput").value = team.scoreTeam !== undefined ? team.scoreTeam : "";
       document.getElementById("scoreRivalInput").value = team.scoreRival !== undefined ? team.scoreRival : "";
 
+      team.periodsScore = normalizePeriodsScore(team.periodsScore);
+      renderPeriodsInputs("periodsScoreGrid", team.periodsScore, (idx, tVal, rVal) => {
+        team.periodsScore[idx] = { team: tVal, rival: rVal };
+        const { teamSum, rivalSum, hasAny } = sumPeriods(team.periodsScore);
+        if (hasAny) {
+          team.scoreTeam = String(teamSum);
+          team.scoreRival = String(rivalSum);
+          document.getElementById("scoreTeamInput").value = team.scoreTeam;
+          document.getElementById("scoreRivalInput").value = team.scoreRival;
+        }
+        saveStore();
+      });
+
       const banner = document.getElementById("matrixBanner");
       const subBanner = document.getElementById("subModeBanner");
       const subText = document.getElementById("subModeText");
@@ -2074,8 +2468,12 @@
 
       conv.forEach(p => {
         const ev = evaluatePlayer(p);
+        const violatesRule = ev.played15 < 2 || ev.played15 > 3 || ev.rest15 < 2;
         const numClean = p.num ? String(p.num).replace(/^#/, "") : "";
         const tr = document.createElement("tr");
+        if (violatesRule) {
+          tr.classList.add("row-rule-violation");
+        }
 
         const tdName = document.createElement("td");
         tdName.className = "col-player";
@@ -2548,13 +2946,18 @@
         const mix = { A: 0, B: 0, C: 0 };
         playersInQ.forEach(p => { mix[p.block] = (mix[p.block] || 0) + 1; });
 
+        const ps = (team.periodsScore && team.periodsScore[q]) || { team: "", rival: "" };
+        const pScoreTxt = (ps.team !== "" || ps.rival !== "")
+          ? ` · Parcial: ${ps.team || 0}-${ps.rival || 0}`
+          : "";
+
         const card = document.createElement("div");
         card.className = "q-card" + (q === 5 ? " p6" : "");
 
         const top = document.createElement("div");
         top.className = "q-top";
         top.innerHTML = `
-          <div class="q-title">Periodo ${q + 1} ${q === 5 ? "(Libre)" : "(Pasarela)"} · ${playersInQ.length}/5</div>
+          <div class="q-title">Periodo ${q + 1} ${q === 5 ? "(Libre)" : "(Pasarela)"} · ${playersInQ.length}/5${escapeHtml(pScoreTxt)}</div>
           <div class="q-mix">
             <span class="mix-tag">${escapeHtml(bA)}: ${mix.A}</span>
             <span class="mix-tag">${escapeHtml(bB)}: ${mix.B}</span>
@@ -2602,13 +3005,25 @@
 
     function openFinishModal() {
       const team = getActiveTeam();
-      document.getElementById("finishRivalInput").value = team.rival || "";
-      document.getElementById("finishScoreTeam").value = team.scoreTeam !== undefined ? team.scoreTeam : "";
-      document.getElementById("finishScoreRival").value = team.scoreRival !== undefined ? team.scoreRival : "";
+      const ps = normalizePeriodsScore(team.periodsScore);
+      const sum = sumPeriods(ps);
+
+      const rival = (team.rival || "").trim() || "Rival sin nombre";
+      let sTeam = team.scoreTeam !== undefined && team.scoreTeam !== "" ? team.scoreTeam : "";
+      let sRival = team.scoreRival !== undefined && team.scoreRival !== "" ? team.scoreRival : "";
+      if (sum.hasAny && sTeam === "" && sRival === "") {
+        sTeam = String(sum.teamSum);
+        sRival = String(sum.rivalSum);
+      }
+
+      document.getElementById("finishSummaryLine").textContent = `${team.name} · Solo lectura de datos registrados · Añade tu lectura para la vuelta`;
+      document.getElementById("summaryRival").textContent = rival;
+      document.getElementById("summaryScore").textContent = `${sTeam || 0} - ${sRival || 0}`;
       document.getElementById("finishNotesInput").value = "";
-      document.getElementById("finishSummaryLine").textContent = `${team.name} · Guarda configuración, puntos y lectura para la vuelta`;
+      renderSummaryPeriods(ps);
+
       document.getElementById("finishBackdrop").classList.add("open");
-      document.getElementById("finishRivalInput").focus();
+      document.getElementById("finishNotesInput").focus();
     }
 
     function closeFinishModal() {
@@ -2617,9 +3032,17 @@
 
     function saveMatchToHistory() {
       const team = getActiveTeam();
-      const rival = document.getElementById("finishRivalInput").value.trim().slice(0, 32) || "Rival sin nombre";
-      const sTeam = document.getElementById("finishScoreTeam").value.trim();
-      const sRival = document.getElementById("finishScoreRival").value.trim();
+      const rival = (team.rival || "").trim().slice(0, 32) || "Rival sin nombre";
+      const periodsScore = normalizePeriodsScore(team.periodsScore);
+      const sum = sumPeriods(periodsScore);
+
+      let sTeam = team.scoreTeam !== undefined && team.scoreTeam !== "" ? team.scoreTeam : "";
+      let sRival = team.scoreRival !== undefined && team.scoreRival !== "" ? team.scoreRival : "";
+      if (sum.hasAny && sTeam === "" && sRival === "") {
+        sTeam = String(sum.teamSum);
+        sRival = String(sum.rivalSum);
+      }
+
       const notes = document.getElementById("finishNotesInput").value.trim().slice(0, 500);
 
       const snapshotPlayers = team.players.map(p => ({
@@ -2636,6 +3059,7 @@
         rival,
         scoreTeam: sTeam === "" ? 0 : Math.max(0, parseInt(sTeam, 10) || 0),
         scoreRival: sRival === "" ? 0 : Math.max(0, parseInt(sRival, 10) || 0),
+        periodsScore,
         notes,
         blockNames: {
           A: getBlockLabel(team, "A"),
@@ -2653,6 +3077,7 @@
       team.rival = "";
       team.scoreTeam = "";
       team.scoreRival = "";
+      team.periodsScore = emptyPeriodsScore();
       team.grid = emptyGrid();
       team.injuries = [];
       pendingSub = null;
@@ -2668,27 +3093,41 @@
       const team = getActiveTeam();
       const entry = (team.history || []).find(x => x.id === entryId);
       if (!entry) return;
-      if (!confirm(`¿Cargar la configuración de cuartos vs "${entry.rival}" en Partido para prepararla o compararla?`)) return;
-
-      team.rival = entry.rival || "";
-      team.scoreTeam = "";
-      team.scoreRival = "";
-      team.grid = cloneGrid(entry.grid);
-      team.injuries = Array.isArray(entry.injuries) ? entry.injuries.map(x => ({ ...x })) : [];
-      pendingSub = null;
-      store.tab = "matrix";
-      saveStore();
-      renderAll();
-      showToast(`Cargada rotación vs ${entry.rival}`);
+      openConfirmModal({
+        title: "Cargar rotación",
+        message: `¿Cargar la configuración de cuartos vs "${entry.rival}" en Partido para prepararla o compararla?`,
+        confirmText: "Cargar en Partido",
+        variant: "primary",
+        onConfirm: () => {
+          team.rival = entry.rival || "";
+          team.scoreTeam = "";
+          team.scoreRival = "";
+          team.periodsScore = emptyPeriodsScore();
+          team.grid = cloneGrid(entry.grid);
+          team.injuries = Array.isArray(entry.injuries) ? entry.injuries.map(x => ({ ...x })) : [];
+          pendingSub = null;
+          store.tab = "matrix";
+          saveStore();
+          renderAll();
+          showToast(`Cargada rotación vs ${entry.rival}`);
+        }
+      });
     }
 
     function deleteHistoryEntry(entryId) {
       const team = getActiveTeam();
-      if (!confirm("¿Borrar este partido del historial?")) return;
-      team.history = (team.history || []).filter(x => x.id !== entryId);
-      saveStore();
-      renderAll();
-      showToast("Registro eliminado");
+      openConfirmModal({
+        title: "Borrar partido",
+        message: "¿Borrar este partido del historial? Esta acción no se puede deshacer.",
+        confirmText: "Borrar",
+        variant: "danger",
+        onConfirm: () => {
+          team.history = (team.history || []).filter(x => x.id !== entryId);
+          saveStore();
+          renderAll();
+          showToast("Registro eliminado");
+        }
+      });
     }
 
     function renderHistory(team) {
@@ -2708,7 +3147,7 @@
 
       container.innerHTML = "";
       if (!list.length) {
-        container.innerHTML = `<div class="card"><div class="card-sub" style="margin:0;">Aún no hay partidos guardados en este equipo. Cuando termines un partido en <strong>Partido</strong>, pulsa <strong>Finalizar y guardar</strong> para registrar rival, puntos y lectura para la vuelta.</div></div>`;
+        container.innerHTML = `<div class="card"><div class="card-sub" style="margin:0;">Aún no hay partidos guardados en este equipo. Cuando termines un partido en <strong>Partido</strong>, pulsa <strong>Finalizar y guardar</strong> para registrar rival, puntos, parciales y lectura para la vuelta.</div></div>`;
         return;
       }
 
@@ -2724,6 +3163,19 @@
           resLabel = `D (${diff}) · ${m.scoreTeam}-${m.scoreRival} pts`;
         }
 
+        const ps = normalizePeriodsScore(m.periodsScore);
+        let pW = 0, pL = 0, pD = 0, hasPeriods = false;
+        ps.forEach(item => {
+          if (item.team !== "" || item.rival !== "") {
+            hasPeriods = true;
+            const tN = parseInt(item.team, 10) || 0;
+            const rN = parseInt(item.rival, 10) || 0;
+            if (tN > rN) pW++;
+            else if (tN < rN) pL++;
+            else pD++;
+          }
+        });
+
         const snapMap = new Map((m.playersSnapshot || []).map(p => [p.id, p]));
         const hBlocks = m.blockNames || team.blockNames || DEFAULT_BLOCK_NAMES;
 
@@ -2735,11 +3187,31 @@
         head.innerHTML = `
           <div>
             <div class="h-rival">${escapeHtml(team.name)} vs ${escapeHtml(m.rival)}</div>
-            <div class="h-date">Fecha: ${escapeHtml(m.date || "—")}</div>
+            <div class="h-date">Fecha: ${escapeHtml(m.date || "—")}${hasPeriods ? ` · Sextos: ${pW}V-${pL}D-${pD}E` : ""}</div>
           </div>
           <span class="res-badge ${resClass}">${escapeHtml(resLabel)}</span>
         `;
         card.appendChild(head);
+
+        if (hasPeriods) {
+          const psRow = document.createElement("div");
+          psRow.className = "h-periods-score-row";
+          ps.forEach((item, idx) => {
+            const tTxt = item.team === "" ? "0" : item.team;
+            const rTxt = item.rival === "" ? "0" : item.rival;
+            const tN = parseInt(tTxt, 10) || 0;
+            const rN = parseInt(rTxt, 10) || 0;
+            let cls = "draw";
+            if (tN > rN) cls = "win";
+            else if (tN < rN) cls = "loss";
+
+            const chip = document.createElement("div");
+            chip.className = `h-ps-chip ${cls}`;
+            chip.textContent = `S${idx + 1}: ${tTxt}-${rTxt}`;
+            psRow.appendChild(chip);
+          });
+          card.appendChild(psRow);
+        }
 
         if (m.notes) {
           const reading = document.createElement("div");
@@ -2808,6 +3280,17 @@
         .replace(/"/g, "&quot;");
     }
 
+    // Listeners modal confirmación
+    document.getElementById("confirmModalCancelBtn").addEventListener("click", closeConfirmModal);
+    document.getElementById("confirmModalBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "confirmModalBackdrop") closeConfirmModal();
+    });
+    document.getElementById("confirmModalOkBtn").addEventListener("click", () => {
+      const cb = confirmModalCallback;
+      closeConfirmModal();
+      if (cb) cb();
+    });
+
     // Listeners modal de texto (perfil / equipo)
     document.getElementById("textModalCancelBtn").addEventListener("click", closeTextModal);
     document.getElementById("textModalBackdrop").addEventListener("click", (e) => {
@@ -2826,6 +3309,14 @@
       const cb = textModalCallback;
       closeTextModal();
       if (cb) cb(val);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      if (document.getElementById("confirmModalBackdrop").classList.contains("open")) closeConfirmModal();
+      else if (document.getElementById("finishBackdrop").classList.contains("open")) closeFinishModal();
+      else if (document.getElementById("editBackdrop").classList.contains("open")) closeEditModal();
+      else if (document.getElementById("injuryPopover").classList.contains("open")) closePopover();
     });
 
     // Listeners de perfiles
@@ -2878,14 +3369,21 @@
         return;
       }
       const pr = getActiveProfile();
-      if (!confirm(`¿Borrar el perfil "${pr.name}" y todos sus equipos e historiales?`)) return;
-      store.profiles = store.profiles.filter(x => x.id !== pr.id);
-      store.activeProfileId = store.profiles[0].id;
-      editingBlocks = { A: false, B: false, C: false };
-      pendingSub = null;
-      saveStore();
-      renderAll();
-      showToast("Perfil eliminado");
+      openConfirmModal({
+        title: "Borrar perfil",
+        message: `¿Borrar el perfil "${pr.name}" y todos sus equipos e historiales?`,
+        confirmText: "Borrar perfil",
+        variant: "danger",
+        onConfirm: () => {
+          store.profiles = store.profiles.filter(x => x.id !== pr.id);
+          store.activeProfileId = store.profiles[0].id;
+          editingBlocks = { A: false, B: false, C: false };
+          pendingSub = null;
+          saveStore();
+          renderAll();
+          showToast("Perfil eliminado");
+        }
+      });
     });
 
     // Listeners globales y de equipos
@@ -2962,14 +3460,21 @@
         return;
       }
       const team = getActiveTeam();
-      if (!confirm(`¿Eliminar el equipo "${team.name}" y su planificación/historial guardado?`)) return;
-      profile.teams = profile.teams.filter(t => t.id !== team.id);
-      profile.activeTeamId = profile.teams[0].id;
-      editingBlocks = { A: false, B: false, C: false };
-      pendingSub = null;
-      saveStore();
-      renderAll();
-      showToast("Equipo eliminado");
+      openConfirmModal({
+        title: "Eliminar equipo",
+        message: `¿Eliminar el equipo "${team.name}" y su planificación/historial guardado?`,
+        confirmText: "Eliminar equipo",
+        variant: "danger",
+        onConfirm: () => {
+          profile.teams = profile.teams.filter(t => t.id !== team.id);
+          profile.activeTeamId = profile.teams[0].id;
+          editingBlocks = { A: false, B: false, C: false };
+          pendingSub = null;
+          saveStore();
+          renderAll();
+          showToast("Equipo eliminado");
+        }
+      });
     });
 
     ["A", "B", "C"].forEach(b => {
@@ -3023,6 +3528,9 @@
     document.getElementById("scoreRivalInput").addEventListener("input", (e) => {
       getActiveTeam().scoreRival = e.target.value;
       saveStore();
+    });
+    document.getElementById("syncScoreFromPeriodsBtn").addEventListener("click", () => {
+      syncScoreFromPeriods(getActiveTeam(), false);
     });
 
     document.getElementById("addPlayerForm").addEventListener("submit", (e) => {
@@ -3083,16 +3591,24 @@
 
     document.getElementById("clearMatchBtn").addEventListener("click", () => {
       const team = getActiveTeam();
-      if (!confirm(`¿Limpiar todos los cuartos, puntos y lesiones de este partido en "${team.name}" sin guardar en el historial?`)) return;
-      team.rival = "";
-      team.scoreTeam = "";
-      team.scoreRival = "";
-      team.grid = emptyGrid();
-      team.injuries = [];
-      pendingSub = null;
-      saveStore();
-      renderAll();
-      showToast("Partido limpiado");
+      openConfirmModal({
+        title: "Limpiar partido",
+        message: `¿Limpiar todos los cuartos, puntos, parciales y lesiones de este partido en "${team.name}" sin guardar en el historial?`,
+        confirmText: "Limpiar partido",
+        variant: "danger",
+        onConfirm: () => {
+          team.rival = "";
+          team.scoreTeam = "";
+          team.scoreRival = "";
+          team.periodsScore = emptyPeriodsScore();
+          team.grid = emptyGrid();
+          team.injuries = [];
+          pendingSub = null;
+          saveStore();
+          renderAll();
+          showToast("Partido limpiado");
+        }
+      });
     });
 
     document.getElementById("cancelSubBtn").addEventListener("click", () => {
